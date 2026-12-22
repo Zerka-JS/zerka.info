@@ -118,10 +118,14 @@ input[type=range] { accent-color: var(--orange); width: 120px; height: 44px }
 .sound { background: var(--machine); color: var(--white) }
 .sound h2 { margin-bottom: 28px }
 .wave { display: flex; align-items: center; gap: clamp(2px, .4vw, 6px); height: clamp(130px, 20vw, 250px); margin-bottom: 32px }
-.wave i { flex: 1; height: 100%; border-radius: 99px; background: var(--c); transform: scaleY(var(--h, .06)) }
-.sound .cols { display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: center; justify-content: space-between }
+.wave { cursor: pointer }
+.wave i { flex: 1; height: 100%; border-radius: 99px; background: var(--c); transform: scaleY(var(--h, .06)); transition: opacity .2s }
+.wave i.off { opacity: .28 }
+.sound .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px 64px; align-items: center }
 .sound p { max-width: 38em }
-.sound button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--white); color: var(--dark); font-weight: 600 }
+.player { min-height: 166px; display: grid; align-items: center }
+.player iframe { display: block; width: 100%; height: 166px; border: 0; border-radius: 6px }
+.sound button { margin-top: 20px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--white); color: var(--dark); font-weight: 600 }
 
 /* Contact */
 .contact { background: var(--yellow); color: var(--dark); padding-bottom: 32px }
@@ -143,7 +147,7 @@ footer button { background: none; border: 0; padding: 12px 0 }
   .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; gap: 22px; padding-bottom: 8px; scrollbar-width: none }
   .top nav a { flex: none }
   .pads { height: clamp(230px, 46vw, 400px) }
-  .under, .reka .cols { grid-template-columns: minmax(0, 1fr) }
+  .under, .reka .cols, .sound .cols { grid-template-columns: minmax(0, 1fr) }
   .controls { justify-content: flex-start }
   .suite { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .suite img { grid-column: 1 / -1 }
@@ -255,8 +259,11 @@ footer button { background: none; border: 0; padding: 12px 0 }
   <h2 data-t="sound.title">Sur mon temps libre, je fais du son</h2>
   <div class="wave" id="wave" aria-hidden="true"></div>
   <div class="cols">
-    <p data-t="sound.text">Et quand je ne suis ni sur une boucle ni sur du code : création graphique, sport et nouvelles technologies.</p>
-    <button id="play2" type="button" data-t="play">Écouter</button>
+    <div>
+      <p data-t="sound.text">Et quand je ne suis ni sur une boucle ni sur du code : création graphique, sport et nouvelles technologies.</p>
+      <button id="play2" type="button" data-t="listen">Écouter Liberty</button>
+    </div>
+    <div class="player" id="player"><a href="https://soundcloud.com/zerka-256240219/zerka-liberty" target="_blank" rel="noopener" data-t="sc">Liberty, sur SoundCloud</a></div>
   </div>
 </section>
 </main>
@@ -266,7 +273,7 @@ footer button { background: none; border: 0; padding: 12px 0 }
   <p><a class="mail big" href="mailto:rnr.t76@proton.me">rnr.t76@proton.me</a></p>
   <ul>
     <li><a href="https://github.com/Zerka-JS" target="_blank" rel="noopener me"><b>GitHub</b><span>Zerka-JS</span></a></li>
-    <li><a href="https://discord.com/users/1172884591401508875" target="_blank" rel="noopener me"><b>Discord</b><span>@xxxxvnx</span></a></li>
+    <li><a href="https://discord.com/users/1172884591401508875" target="_blank" rel="noopener me"><b>Discord</b><span>@ultracoding</span></a></li>
     <li><a href="https://t.me/zerkadev" target="_blank" rel="noopener me"><b>Telegram</b><span>@zerkadev</span></a></li>
     <li><a href="https://instagram.com/rnr.tino" target="_blank" rel="noopener me"><b>Instagram</b><span>@rnr.tino</span></a></li>
     <li><a href="https://tiktok.com/@rnr.t3" target="_blank" rel="noopener me"><b>TikTok</b><span>@rnr.t3</span></a></li>
@@ -300,9 +307,10 @@ const en = {
   'x3': 'My goal. I’m still in high school, and I’d like to go there next.',
   'sound.title': 'In my free time, I make music',
   'sound.text': 'And when I’m on neither a loop nor code: graphic design, sport and new technology.',
+  'listen': 'Listen to Liberty', 'pause': 'Pause', 'sc': 'Liberty, on SoundCloud', 'player': 'SoundCloud player: Liberty',
   'title': 'Rnr.t — Developer and designer', 'theme': 'Switch theme', 'pads': '16-step drum machine spelling the name Rnr.t', 'row': 'Row', 'step': 'step'
 };
-const fr = { 'stop': 'Arrêter', 'title': document.title, 'row': 'Ligne', 'step': 'pas' };
+const fr = { 'stop': 'Arrêter', 'pause': 'Pause', 'player': 'Lecteur SoundCloud : Liberty', 'title': document.title, 'row': 'Ligne', 'step': 'pas' };
 const texts = document.querySelectorAll('[data-t]'), labels = document.querySelectorAll('[data-label]');
 texts.forEach(e => fr[e.dataset.t] = e.textContent);
 const attr = e => e.tagName === 'IMG' ? 'alt' : 'aria-label';
@@ -322,7 +330,7 @@ const NAME = [
 ];
 const COLORS = ['var(--red)', 'var(--orange)', 'var(--yellow)', 'var(--white)'];
 const ROWS = 7, STEPS = 16;
-let grid, step = 0, timer = null, nextTime = 0, ctx, master, analyser, noise;
+let grid, step = 0, timer = null, nextTime = 0, ctx, master, noise;
 const loadName = () => grid = NAME.map(r => [...r].map(c => c === '#'));
 loadName();
 
@@ -338,24 +346,20 @@ for (let r = 0; r < ROWS; r++) for (let s = 0; s < STEPS; s++) {
 $('pads').append(...pads);
 const pad = (r, s) => pads[r * STEPS + s];
 
+// Onde du morceau « Liberty » en 64 tranches (données SoundCloud, relief accentué).
+const PEAKS = [12, 16, 17, 21, 28, 66, 75, 81, 42, 70, 76, 81, 91, 76, 80, 79, 64, 80, 92, 92, 94, 96, 88, 95, 94, 78, 94, 93, 85, 87, 88, 87, 79, 97, 98, 79, 45, 34, 38, 67, 39, 61, 70, 81, 66, 75, 52, 83, 93, 96, 97, 97, 95, 97, 92, 96, 100, 99, 54, 46, 49, 54, 52, 22];
 const wave = Array.from({ length: 64 }, (_, i) => {
   const e = document.createElement('i');
   e.style.setProperty('--c', COLORS[i >> 4]);
+  e.style.setProperty('--h', PEAKS[i] / 100);
   return e;
 });
 $('wave').append(...wave);
-// Au repos, l'onde montre la densité réelle de chaque pas de la boucle.
-const restWave = () => wave.forEach((e, i) => {
-  const hits = grid.reduce((n, row) => n + row[i >> 2], 0);
-  e.style.setProperty('--h', Math.max(.05, hits / ROWS * [1, .72, .45, .26][i & 3]).toFixed(3));
-});
-
 const isName = () => grid.every((row, r) => row.every((v, s) => v === (NAME[r][s] === '#')));
 function paint() {
   pads.forEach(b => b.setAttribute('aria-pressed', grid[b.dataset.r][b.dataset.s]));
   $('reset').hidden = isName();
   $('clear').hidden = !grid.some(r => r.some(Boolean));
-  if (!timer) restWave();
 }
 function setPad(b, v) { grid[b.dataset.r][b.dataset.s] = v; paint(); }
 
@@ -427,33 +431,58 @@ function tick() {
     nextTime += stepLen(); step = (step + 1) % STEPS;
   }
 }
-function drawWave() {
-  if (!timer) return restWave();
-  const d = new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(d);
-  const w = d.length / wave.length;
-  wave.forEach((e, i) => {
-    let m = 0; for (let j = i * w | 0; j < (i + 1) * w; j++) m = Math.max(m, Math.abs(d[j] - 128));
-    e.style.setProperty('--h', Math.max(.05, Math.min(1, m / 70)).toFixed(3));
-  });
-  requestAnimationFrame(drawWave);
-}
-function playLabel() { for (const b of [$('play'), $('play2')]) b.textContent = t(timer ? 'stop' : 'play'); }
+const playLabel = () => $('play').textContent = t(timer ? 'stop' : 'play');
 async function toggle() {
   if (timer) { clearInterval(timer); timer = null; mark(-1); playLabel(); return; }
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     const w = wire(ctx); master = w.out; noise = w.noise;
-    analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
-    w.comp.connect(analyser); analyser.connect(ctx.destination);
+    w.comp.connect(ctx.destination);
   }
   step = 0; nextTime = ctx.currentTime + .06;
   timer = setInterval(tick, 25);
-  ctx.resume(); playLabel(); drawWave();
+  ctx.resume(); playLabel();
+  if (playing) widget.pause();
 }
-$('play').onclick = $('play2').onclick = toggle;
+$('play').onclick = toggle;
 $('bpm').oninput = () => $('bpmOut').textContent = $('bpm').value + ' bpm';
 $('clear').onclick = () => { grid.forEach(r => r.fill(false)); paint(); };
 $('reset').onclick = () => { loadName(); paint(); $('play').focus(); };
+
+/* ---------- Mon morceau, lu par le lecteur SoundCloud ---------- */
+const TRACK = 'https://soundcloud.com/zerka-256240219/zerka-liberty';
+let widget = null, ready = false, playing = false;
+const trackLabel = () => $('play2').textContent = t(playing ? 'pause' : 'listen');
+const progress = p => wave.forEach((e, i) => e.classList.toggle('off', p > 0 && i / wave.length > p));
+function loadPlayer() {
+  const api = document.createElement('script');
+  api.src = 'https://w.soundcloud.com/player/api.js';
+  api.onload = () => {
+    const f = document.createElement('iframe');
+    f.allow = 'autoplay'; f.title = t('player');
+    f.src = 'https://w.soundcloud.com/player/?' + new URLSearchParams({
+      url: 'https://api.soundcloud.com/tracks/2368987010', color: '#d93c26', auto_play: false, hide_related: true, show_comments: false, show_reposts: false, show_teaser: false
+    });
+    $('player').replaceChildren(f);
+    widget = SC.Widget(f);
+    const E = SC.Widget.Events;
+    widget.bind(E.READY, () => ready = true);
+    widget.bind(E.PLAY, () => { playing = true; if (timer) toggle(); trackLabel(); });
+    widget.bind(E.PAUSE, () => { playing = false; trackLabel(); });
+    widget.bind(E.FINISH, () => { playing = false; progress(0); trackLabel(); });
+    widget.bind(E.PLAY_PROGRESS, e => progress(e.relativePosition));
+  };
+  document.head.append(api);
+}
+// SoundCloud n'est contacté que lorsque la section approche de l'écran.
+const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); loadPlayer(); } }, { rootMargin: '500px' });
+near.observe($('son'));
+$('play2').onclick = () => ready ? widget.toggle() : open(TRACK, '_blank', 'noopener');
+$('wave').onclick = e => {
+  if (!ready) return;
+  const b = $('wave').getBoundingClientRect(), at = (e.clientX - b.left) / b.width;
+  widget.getDuration(d => { widget.play(); widget.seekTo(d * at); });
+};
 
 /* ---------- Icônes en touches ---------- */
 const ICONS = {
@@ -472,7 +501,7 @@ function applyLang() {
   pads.forEach(b => b.setAttribute('aria-label', `${t('row')} ${+b.dataset.r + 1}, ${t('step')} ${+b.dataset.s + 1}`));
   $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
   $('lang').setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
-  playLabel();
+  playLabel(); trackLabel();
 }
 $('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang); applyLang(); };
 $('theme').onclick = () => {
