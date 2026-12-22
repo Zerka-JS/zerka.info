@@ -1,456 +1,496 @@
 <!DOCTYPE html>
-<html lang="fr" style="scroll-behavior: smooth;">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rnr.t — Portfolio</title>
-    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --bg: #f8fafc; --text: #1e293b; --gray: #64748b; --light-gray: #e2e8f0;
-            --accent: #8b5cf6; --accent-soft: #f5f3ff; --card-bg: #ffffff;
-            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            --main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --discord-blurple: #5865F2;
-            --status-green: #22c55e;
-            --status-orange: #f97316;
-        }
-        .dark-theme {
-            --bg: #1a1a1a; --text: #f1f5f9; --gray: #94a3b8; --light-gray: #333333;
-            --accent: #a78bfa; --accent-soft: #2d2a35; --card-bg: #252525;
-        }
-        .matrix-mode {
-            --bg: #000000 !important; --text: #00ff41 !important; --gray: #008f11 !important;
-            --light-gray: #003b00 !important; --accent: #00ff41 !important;
-            --accent-soft: #002200 !important; --card-bg: #000000 !important;
-            font-family: 'Courier New', Courier, monospace !important;
-        }
-        .matrix-mode .sidebar, .matrix-mode .item-card, .matrix-mode .discord-card, .matrix-mode .about-box, .matrix-mode .contact-link {
-            border: 1px solid #00ff41 !important; box-shadow: 0 0 10px #00ff41 !important;
-        }
-        .font-caveat { --main-font: 'Caveat', cursive; }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: var(--main-font); background-color: var(--bg); color: var(--text);
-            line-height: 1.6; display: flex; min-height: 100vh;
-            transition: background-color 0.4s ease, font-family 0.3s ease;
-        }
-        .sidebar {
-            position: fixed; left: 0; top: 0; width: 350px; height: 100vh;
-            background: var(--card-bg); border-right: 1px solid var(--light-gray);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            text-align: center; padding: 40px; z-index: 100; transition: var(--transition);
-            animation: revealSidebar 1s ease-out;
-        }
-        .sidebar-img {
-            width: 220px; height: 220px; border-radius: 30px; object-fit: cover;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1); margin-bottom: 30px;
-            animation: revealImg 1.2s ease-out;
-        }
-        .sidebar h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
-        .sidebar .subtitle { font-size: 1.1rem; color: var(--gray); font-weight: 400; }
-        .main-content { margin-left: 350px; flex: 1; padding: 60px 60px 60px 80px; transition: var(--transition); }
-        .controls { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 1000; }
-        .btn-ctrl {
-            background: var(--card-bg); border: 1px solid var(--light-gray); color: var(--text);
-            width: 45px; height: 45px; border-radius: 50%; cursor: pointer; transition: var(--transition);
-            display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        .btn-ctrl:hover { background: var(--accent); color: white; transform: rotate(15deg); }
-        nav { margin-bottom: 60px; display: flex; justify-content: flex-start; gap: 15px; animation: reveal 1.2s ease-out; }
-        nav a {
-            text-decoration: none; color: var(--text); opacity: 0.6; padding: 8px 20px; border-radius: 30px;
-            transition: var(--transition); background: var(--card-bg); border: 1px solid var(--light-gray);
-            font-size: 0.9rem; font-weight: 500;
-        }
-        nav a:hover { opacity: 1; color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-        .main-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; margin-bottom: 80px; }
-        section { animation: reveal 1.5s ease-out; margin-bottom: 80px; transition: var(--transition); }
-        h2 {
-            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent);
-            margin-bottom: 25px; font-weight: 700; display: flex; align-items: center; gap: 10px;
-        }
-        h2::after { content: ""; height: 1px; flex-grow: 1; background: var(--light-gray); }
-        .card-list { display: grid; gap: 15px; }
-        .item-card {
-            background: var(--card-bg); padding: 20px; border-radius: 16px; text-decoration: none;
-            color: inherit; transition: var(--transition); border: 1px solid var(--light-gray);
-            display: flex; align-items: center; gap: 20px;
-        }
-        .item-card:hover { transform: translateX(10px); border-color: var(--accent); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-        .item-icon {
-            width: 45px; height: 45px; background: var(--accent-soft); color: var(--accent);
-            border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
-        }
-        .item-info { flex-grow: 1; }
-        .item-title { display: block; font-weight: 600; font-size: 1.1rem; }
-        .item-meta { font-size: 0.85rem; color: var(--gray); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rnr.t — Développeur et designer</title>
+<meta name="description" content="Portfolio de Rnr.t, développeur et designer. REKA, une console de mixage pour Windows, des outils Python et Discord, et du son sur le temps libre.">
+<meta property="og:title" content="Rnr.t — Développeur et designer">
+<meta property="og:description" content="REKA, une console de mixage pour Windows, des outils Python et Discord, et du son sur le temps libre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerka.info/">
+<meta name="theme-color" content="#262422">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Crect width='9' height='9' rx='1.5' fill='%23262422'/%3E%3Cpath fill='%23e8472f' d='M2 1h2v1h1v2H4v1h1v3H4V5H3v3H2zM3 2v2h1V2z'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23f4c430'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<script>
+  // Applique le thème choisi avant le premier rendu.
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1b1918);
+  --ink: light-dark(#211f1d, #f3f1ec);
+  --soft: light-dark(#5e5954, #b3ada5);
+  --line: light-dark(#d9d5cf, #45413d);
+  --machine: #262422;
+  --key: #3a3734;
+  --red: #d93c26;
+  --orange: #f07f2a;
+  --yellow: #f4c430;
+  --white: #f3f1ec;
+  --dark: #211f1d;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+:root.matrix {
+  --bg: #000; --ink: #00ff41; --soft: #00b32d; --line: #00591a; --machine: #001a06; --key: #00330f;
+  --red: #008f24; --orange: #00b32d; --yellow: #00d636; --white: #7dff9c; --dark: #001a06;
+}
+*, ::before { box-sizing: border-box; min-width: 0; margin: 0 }
+html { scroll-behavior: smooth }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif; overflow-x: clip }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 3px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+h2, h3, .big { font-stretch: 125%; font-weight: 750; line-height: 1.06; letter-spacing: -.015em; text-wrap: balance }
+h2 { font-size: clamp(32px, 4.6vw, 52px); margin-bottom: clamp(28px, 4vw, 52px) }
+.band { padding: clamp(56px, 8vw, 112px) max(5vw, 16px) }
+.band > *, .hero > * { max-width: 1240px; margin-inline: auto }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
-        /* --- UPDATED BADGES WITH STATUS BUTTONS --- */
-        .badge-grid { display: flex; flex-wrap: wrap; gap: 12px; }
-        .tech-item {
-            background: var(--card-bg); border: 1px solid var(--light-gray);
-            padding: 8px 12px; border-radius: 12px; display: flex; align-items: center; 
-            gap: 10px; transition: var(--transition); color: var(--text); font-weight: 500;
-        }
-        .tech-item:hover { border-color: var(--accent); transform: translateY(-3px); }
-        .tech-item i { color: var(--accent); }
-        
-        .status-btn {
-            font-size: 0.7rem; padding: 3px 8px; border-radius: 20px; 
-            color: white; font-weight: 700; text-transform: uppercase;
-            border: none; cursor: default;
-        }
-        .btn-full { background-color: var(--status-green); }
-        .btn-partial { background-color: var(--status-orange); }
-        .btn-used { background-color: var(--status-green); }
+/* Accueil : le nom, écrit sur une boîte à rythmes de 16 pas */
+.hero { background: var(--machine); color: var(--white); padding: 0 max(5vw, 16px) clamp(28px, 4vw, 48px) }
+.top { display: flex; align-items: center; gap: 8px 28px; min-height: 80px }
+.top nav { display: flex; gap: 24px; margin-left: auto }
+.top nav a { text-decoration: none; padding-block: 10px }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px }
+.site { font-weight: 700; font-stretch: 125%; text-decoration: none }
+.tools { display: flex; gap: 8px }
+.tools button { width: 44px; height: 44px; border: 0; border-radius: 6px; background: var(--key); font-weight: 600; display: grid; place-items: center }
+.tools button:hover, .controls button:not(.play):hover { background: #504c48 }
+.pads { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: clamp(3px, .55vw, 8px); height: clamp(230px, 100svh - 338px, 560px); touch-action: pan-y }
+.pads button { border: 0; padding: 0; border-radius: clamp(3px, .5vw, 7px); background: var(--key); transition: background-color .25s }
+.pads button:hover { background: #504c48 }
+.pads button[aria-pressed=true] { background: var(--c); box-shadow: inset 0 -.35em 0 rgb(0 0 0 / .16) }
+.pads button.now { background: #504c48; transition: none }
+.pads button.now[aria-pressed=true] { background: color-mix(in srgb, var(--c) 45%, #fff); transform: scale(1.06) }
+.under { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding-top: clamp(22px, 3vw, 36px) }
+.lead { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.35; max-width: 34em; text-wrap: pretty }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px }
+.controls button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--key); font-weight: 600 }
+.controls .play { background: var(--white); color: var(--dark); min-width: 118px }
+.controls .play:hover { background: #fff }
+.tempo { display: flex; align-items: center; gap: 12px; min-height: 48px }
+.tempo output { font-variant-numeric: tabular-nums; min-width: 4.2em }
+input[type=range] { accent-color: var(--orange); width: 120px; height: 44px }
 
-        .discord-card-wrapper { display: flex; justify-content: center; width: 100%; }
-        .discord-card {
-            background: var(--card-bg); width: 100%; max-width: 380px; border-radius: 24px;
-            border: 1px solid var(--light-gray); overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-            transition: var(--transition); position: relative;
-        }
-        .discord-card:hover { transform: translateY(-8px); border-color: var(--discord-blurple); }
-        .discord-banner { height: 80px; background: linear-gradient(135deg, var(--discord-blurple) 0%, #4752C4 100%); width: 100%; }
-        .discord-profile-body { padding: 0 25px 30px 25px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .discord-pfp-container { margin-top: -40px; margin-bottom: 15px; position: relative; }
-        .discord-pfp { width: 80px; height: 80px; border-radius: 50%; border: 5px solid var(--card-bg); object-fit: cover; }
-        .status-indicator { position: absolute; bottom: 5px; right: 5px; width: 16px; height: 16px; background: #23a55a; border: 3px solid var(--card-bg); border-radius: 50%; }
-        .discord-name { font-size: 1.4rem; font-weight: 800; color: var(--text); display: block; }
-        .discord-handle { font-size: 0.95rem; color: var(--gray); display: block; margin-bottom: 12px; }
-        .discord-about-mini { background: var(--accent-soft); padding: 12px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 20px; border: 1px solid var(--light-gray); font-style: italic; }
-        .discord-action-btn {
-            text-decoration: none; background: var(--discord-blurple); color: white; width: 100%; padding: 12px;
-            border-radius: 12px; font-weight: 600; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px;
-        }
-        .discord-action-btn:hover { background: #4752C4; transform: scale(1.03); }
-        .activities-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center; }
-        .activities-text { font-size: 1.1rem; color: var(--gray); }
-        .activities-text strong { color: var(--text); font-size: 1.3rem; display: block; margin-bottom: 15px; }
-        .activities-slider { 
-            overflow: hidden; width: 540px; position: relative; padding: 20px 0; 
-            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); 
-            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-        }
-        .image-track { display: flex; width: calc(280px * 8); animation: scrollInfinite 20s linear infinite; }
-        .activity-img { width: 250px; height: 180px; border-radius: 20px; object-fit: cover; margin: 0 15px; border: 2px solid var(--light-gray); transition: var(--transition); }
-        .activity-img:hover { transform: scale(1.05); border-color: var(--accent); }
-        @keyframes scrollInfinite { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-280px * 4)); } }
-        .about-box { background: var(--card-bg); padding: 30px; border-radius: 24px; border: 1px solid var(--light-gray); }
-        .skills-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-        .skill-badge {
-            position: relative; padding: 6px 14px; background: var(--accent-soft); border: 1px solid var(--light-gray);
-            border-radius: 20px; font-size: 0.85rem; color: var(--accent); font-weight: 600; transition: var(--transition); cursor: help;
-        }
-        .skill-badge:hover { background: var(--accent); color: white; transform: scale(1.1) translateY(-3px); }
-        .skill-tooltip {
-            position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); width: 220px;
-            background: var(--card-bg); color: var(--text); padding: 12px; border-radius: 12px; border: 1px solid var(--accent);
-            font-size: 0.75rem; text-align: center; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 10;
-        }
-        .skill-badge:hover .skill-tooltip { opacity: 1; visibility: visible; }
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
-        .contact-link {
-            position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px;
-            background: var(--card-bg); border: 1px solid var(--light-gray); border-radius: 16px;
-            color: var(--text); text-decoration: none; transition: var(--transition); font-weight: 600;
-            overflow: hidden; animation: revealContact 0.6s ease-out backwards;
-        }
-        .contact-link i { color: var(--accent); font-size: 1.2rem; transition: var(--transition); }
-        .contact-link:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 15px 30px rgba(139, 92, 246, 0.2); }
-        .contact-link::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, var(--accent-soft) 0%, transparent 70%);
-            opacity: 0; transition: var(--transition); z-index: -1;
-        }
-        .contact-link:hover::before { opacity: 1; }
-        .contact-link:hover i { animation: bounce 0.5s infinite alternate; }
-        @keyframes bounce { from { transform: scale(1.3) translateY(0); } to { transform: scale(1.3) translateY(-3px); } }
-        @keyframes revealContact { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        footer { text-align: center; margin-top: 100px; color: var(--gray); font-size: 0.9rem; padding-bottom: 40px; cursor: pointer; }
-        #wumpus-container {
-            position: fixed; bottom: -150px; right: 50px; transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 9999; pointer-events: none;
-        }
-        #wumpus-container.show { bottom: 20px; }
-        .salut-emoji { font-size: 80px; animation: waveEmoji 2s infinite ease-in-out; display: block; }
-        @keyframes waveEmoji { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(20deg); } }
-        @keyframes reveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes revealImg { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-        @keyframes revealSidebar { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
-        @media (max-width: 900px) {
-            body { flex-direction: column; }
-            .sidebar { position: relative; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--light-gray); padding: 60px 20px; }
-            .main-content { margin-left: 0; padding: 40px 20px; }
-            .main-grid { grid-template-columns: 1fr; }
-            .activities-container { grid-template-columns: 1fr; text-align: center; }
-            .activities-slider { width: 100%; }
-        }
-    </style>
+/* REKA */
+.reka { background: var(--red); color: #fff }
+.reka .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 40px clamp(32px, 5vw, 72px); align-items: center }
+.reka h2 { font-size: clamp(64px, 11vw, 148px); line-height: .86; letter-spacing: -.045em; margin-bottom: clamp(20px, 2.4vw, 32px); text-indent: -.06em }
+.reka .big { font-size: clamp(23px, 2.2vw, 30px); line-height: 1.2; margin-bottom: 18px }
+.reka p + p { margin-top: 12px }
+.reka img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 14px 0 rgb(0 0 0 / .18) }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px }
+.go a { padding-block: 10px; font-weight: 600 }
+.reka .go .btn { background: #fff; color: #211f1d; border-radius: 6px; padding: 12px 20px; text-decoration: none }
+.reka .go .btn:hover { background: #211f1d; color: #fff }
+.suite { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .8fr) minmax(0, .7fr); gap: 32px clamp(24px, 3.4vw, 48px); padding-top: clamp(48px, 6vw, 80px) }
+.suite img { border-radius: 8px; align-self: center }
+.suite h3 { font-size: 23px; margin-bottom: 8px }
+
+/* Projets */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0 }
+.tiles li { background: var(--t); color: var(--on, var(--dark)); border-radius: 8px; padding: clamp(20px, 2.2vw, 30px); display: flex; flex-direction: column; min-height: clamp(300px, 34vw, 430px) }
+.tiles svg { width: min(62%, 210px); height: auto; margin-bottom: auto; fill: currentColor }
+.tiles h3 { font-size: clamp(23px, 2.2vw, 30px); margin: 28px 0 6px }
+
+/* Compétences */
+.skills { padding-top: 0 }
+.skills dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) 64px }
+.skills dt { color: var(--soft); margin-bottom: 8px }
+.skills dd { font-size: clamp(25px, 3vw, 38px); line-height: 1.16 }
+
+/* Parcours */
+.path { padding-top: 0 }
+.path ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.path li::before { content: ""; display: block; height: clamp(56px, 7vw, 92px); border-radius: 8px; background: var(--t); box-shadow: inset 0 -8px 0 rgb(0 0 0 / .14); margin-bottom: 20px }
+.path li.goal::before { background: none; box-shadow: none; border: 3px dashed var(--ink) }
+.path h3 { font-size: clamp(22px, 2.1vw, 28px); margin-bottom: 6px }
+.path p { color: var(--soft); max-width: 30em }
+
+/* Son */
+.sound { background: var(--machine); color: var(--white) }
+.sound h2 { margin-bottom: 28px }
+.wave { display: flex; align-items: center; gap: clamp(2px, .4vw, 6px); height: clamp(130px, 20vw, 250px); margin-bottom: 32px }
+.wave i { flex: 1; height: 100%; border-radius: 99px; background: var(--c); transform: scaleY(var(--h, .06)) }
+.sound .cols { display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: center; justify-content: space-between }
+.sound p { max-width: 38em }
+.sound button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--white); color: var(--dark); font-weight: 600 }
+
+/* Contact */
+.contact { background: var(--yellow); color: var(--dark); padding-bottom: 32px }
+.contact .mail { display: inline-block; font-size: clamp(25px, 5.4vw, 68px); margin-bottom: clamp(32px, 5vw, 64px); text-decoration-thickness: 3px }
+.contact .mail:hover { text-decoration-thickness: 6px }
+.contact ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px }
+.contact li a { display: block; padding-block: 12px; border-top: 3px solid var(--dark); text-decoration: none; min-height: 84px }
+.contact li a:hover b { text-decoration: underline; text-decoration-thickness: 3px }
+.contact li b { display: block; font-size: 19px }
+.contact li span { overflow-wrap: anywhere }
+footer { padding-top: clamp(40px, 6vw, 80px) }
+footer button { background: none; border: 0; padding: 12px 0 }
+#hello { position: fixed; right: 40px; bottom: 24px; font-size: 80px; line-height: 1; transform: translateY(200%); visibility: hidden; transition: transform .5s cubic-bezier(.2, .9, .3, 1.2), visibility .5s; pointer-events: none }
+#hello.show { transform: none; visibility: visible }
+
+@media (max-width: 860px) {
+  .top { flex-wrap: wrap; padding-top: 10px }
+  .top .tools { margin-left: auto }
+  .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; gap: 22px; padding-bottom: 8px; scrollbar-width: none }
+  .top nav a { flex: none }
+  .pads { height: clamp(230px, 46vw, 400px) }
+  .under, .reka .cols { grid-template-columns: minmax(0, 1fr) }
+  .controls { justify-content: flex-start }
+  .suite { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .suite img { grid-column: 1 / -1 }
+  .contact ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 640px) {
+  .tiles, .skills dl, .path ol, .suite { grid-template-columns: minmax(0, 1fr) }
+  .tiles li { min-height: 0 }
+  .tiles svg { width: 128px }
+  .path ol { gap: 32px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  * { transition: none !important }
+}
+</style>
 </head>
-<body class="light-theme">
+<body>
 
-    <div class="sidebar">
-        <img src="https://i.pinimg.com/736x/c8/79/f7/c879f767591183a76ae8500a390a2d51.jpg" alt="Profil" class="sidebar-img" id="sidebarImg">
-        <h1>Rnr.t</h1>
-        <p class="subtitle" data-key="subtitle">Developer & Designer</p>
+<header class="hero" id="top">
+  <div class="top">
+    <a class="site" href="#top">zerka.info</a>
+    <nav aria-label="Sections">
+      <a href="#reka">REKA</a>
+      <a href="#projets" data-t="nav.projects">Projets</a>
+      <a href="#competences" data-t="nav.skills">Compétences</a>
+      <a href="#parcours" data-t="nav.path">Parcours</a>
+      <a href="#son" data-t="nav.sound">Son</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button id="lang" type="button" aria-label="Switch to English">EN</button>
+      <button id="theme" type="button" aria-label="Changer de thème" data-label="theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
     </div>
+  </div>
 
-    <div class="main-content">
-        <div class="controls">
-            <button class="btn-ctrl" id="langBtn" title="Changer la langue">EN</button>
-            <button class="btn-ctrl" id="fontBtn" title="Changer la police"><i class="fa-solid fa-font"></i></button>
-            <button class="btn-ctrl" id="themeBtn" title="Changer le thème"><i class="fa-solid fa-moon"></i></button>
-        </div>
+  <h1 class="sr">Rnr.t</h1>
+  <div class="pads" id="pads" role="group" aria-label="Boîte à rythmes de 16 pas qui dessine le nom Rnr.t" data-label="pads"></div>
 
-        <nav>
-            <a href="#projets" data-key="nav-projets">Projets</a>
-            <a href="#apps" data-key="nav-apps">Mes Apps</a>
-            <a href="#languages" data-key="nav-langs">Langages</a>
-            <a href="#ai" data-key="nav-ai">IA</a>
-            <a href="#experience" data-key="nav-exp">Expérience</a>
-            <a href="#discord" data-key="nav-discord">Discord</a>
-            <a href="#others" data-key="nav-others">Activités</a>
-            <a href="#about" data-key="nav-about">À propos</a>
-            <a href="#contact" data-key="nav-contact">Contact</a>
-        </nav>
-
-        <div class="main-grid">
-            <div class="left-col">
-                <section id="projets">
-                    <h2 data-key="title-projets">Projets</h2>
-                    <div class="card-list">
-                        <a href="#" class="item-card">
-                            <div class="item-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                            <div class="item-info">
-                                <span class="item-title" data-key="proj1">Entrée à Epitech</span>
-                                <span class="item-meta">2024 — Présent</span>
-                            </div>
-                        </a>
-                        <a href="#" class="item-card">
-                            <div class="item-icon"><i class="fa-solid fa-terminal"></i></div>
-                            <div class="item-info">
-                                <span class="item-title" data-key="proj2">Extension Linux</span>
-                                <span class="item-meta">2023 — 2024</span>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-
-                <section id="apps">
-                    <h2 data-key="title-apps">Mes Apps</h2>
-                    <div class="card-list">
-                        <a href="#" class="item-card">
-                            <div class="item-icon"><i class="fa-solid fa-rocket"></i></div>
-                            <div class="item-info">
-                                <span class="item-title" data-key="app1">Télégram Searcher</span>
-                                <span class="item-meta" data-key="app1-meta">Python / Automatisation</span>
-                            </div>
-                        </a>
-                        <a href="#" class="item-card">
-                            <div class="item-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                            <div class="item-info">
-                                <span class="item-title" data-key="app2">Bot Protect discord</span>
-                                <span class="item-meta" data-key="app2-meta">JS / Discord</span>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-
-                <section id="languages">
-                    <h2 data-key="title-langs">Langages de Code</h2>
-                    <div class="badge-grid">
-                        <div class="tech-item"><i class="fa-brands fa-python"></i> Python <span class="status-btn btn-full">Maîtrisé</span></div>
-                        <div class="tech-item"><i class="fa-brands fa-js"></i> JavaScript <span class="status-btn btn-partial">Partiel</span></div>
-                        <div class="tech-item"><i class="fa-brands fa-html5"></i> HTML <span class="status-btn btn-full">Maîtrisé</span></div>
-                        <div class="tech-item"><i class="fa-brands fa-css3-alt"></i> CSS <span class="status-btn btn-full">Maîtrisé</span></div>
-                        <div class="tech-item"><i class="fa-solid fa-code"></i> C / C++ <span class="status-btn btn-partial">Partiel</span></div>
-                        <div class="tech-item"><i class="fa-brands fa-git-alt"></i> Git / Bash <span class="status-btn btn-full">Maîtrisé</span></div>
-                    </div>
-                </section>
-
-                <section id="ai">
-                    <h2 data-key="title-ai">IA Utilisées</h2>
-                    <div class="badge-grid">
-                        <div class="tech-item"><i class="fa-solid fa-robot"></i> Gemini <span class="status-btn btn-used">Utilisé</span></div>
-                        <div class="tech-item"><i class="fa-solid fa-brain"></i> Claude AI <span class="status-btn btn-used">Utilisé</span></div>
-                        <div class="tech-item"><i class="fa-solid fa-bolt"></i> OpenCode <span class="status-btn btn-used">Utilisé</span></div>
-                        <div class="tech-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Qwencode <span class="status-btn btn-used">Utilisé</span></div>
-                    </div>
-                </section>
-            </div>
-
-            <div class="right-col">
-                <section id="experience">
-                    <h2 data-key="title-exp">Expérience</h2>
-                    <div class="card-list">
-                        <a href="#" class="item-card">
-                            <div class="item-icon"><i class="fa-solid fa-briefcase"></i></div>
-                            <div class="item-info">
-                                <span class="item-title" data-key="exp1">Développeur Polyvalent</span>
-                                <span class="item-meta">2022 — Présent</span>
-                            </div>
-                        </a>
-                        <a href="#" class="item-card">
-                            <div class="item-icon"><i class="fa-solid fa-user-gear"></i></div>
-                            <div class="item-info">
-                                <span class="item-title" data-key="exp2">Apprenti Développeur</span>
-                                <span class="item-meta">2020 — 2022</span>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-            </div>
-        </div>
-
-        <section id="discord" style="display: flex; flex-direction: column; align-items: center;">
-            <h2 data-key="title-discord" style="width: 100%; max-width: 380px;">Discord Profile</h2>
-            <div class="discord-card-wrapper">
-                <div class="discord-card">
-                    <div class="discord-banner"></div>
-                    <div class="discord-profile-body">
-                        <div class="discord-pfp-container">
-                            <img src="https://i.pinimg.com/736x/72/c9/62/72c962524ba4bb2dc7f9db526830335a.jpg" alt="Avatar" class="discord-pfp">
-                            <div class="status-indicator"></div>
-                        </div>
-                        <div class="discord-user-info">
-                            <span class="discord-name">xxvn</span>
-                            <span class="discord-handle">@xxxxvnx</span>
-                        </div>
-                        <div class="discord-about-mini">"Passionné par le design minimaliste et le code."</div>
-                        <a href="https://discord.gg/1172884591401508875" target="_blank" class="discord-action-btn">
-                            <i class="fa-brands fa-discord"></i> Ajouter sur Discord
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="others">
-            <h2 data-key="title-others">Autres Activités</h2>
-            <div class="activities-container">
-                <div class="activities-text">
-                    <strong data-key="others-title">Plus que du code...</strong>
-                    <p data-key="others-text">En dehors des écrans et des lignes de code, je m'épanouis dans la création graphique, le sport et l'exploration de nouvelles technologies.</p>
-                </div>
-                <div class="activities-slider">
-                    <div class="image-track">
-                        <img src="https://imgs.search.brave.com/QcTEVj5nEoHpB4UaVIhyC4m-rKaKNlMIh_0FX9CGeDc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucHJpc21pYy5p/by9mZnQtcmctY29t/bXVuLW5ld3MvWnoz/WnZLOGpRQXJUMUVp/Wl9SYWZhZWxOYWRh/bC1Db3VwZURhdmlz/MjAyNC1Db3Jpbm5l/RHVicmV1aWxGRlQu/anBnP2F1dG89Zm9y/bWF0LGNvbXByZXNz/JnJlY3Q9MCwxLDMw/MDAsMTk5NyZ3PTc2/MCZoPTUwNg" class="activity-img" alt="1">
-                        <img src="https://media.gettyimages.com/id/2058462457/fr/photo/voitures-de-course-conduites-%C3%A0-grande-vitesse-sur-la-piste-de-course.jpg?s=612x612&w=0&k=20&c=njCDxqHGI-bxiEtnISmLvyXKaXUJXke-kzJi2Z3aS5I=" class="activity-img" alt="2">
-                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400" class="activity-img" alt="3">
-                        <img src="https://imgs.search.brave.com/CcfMh9NdoLzsPqHnYEJ9sTlp_9N82x0R7Fr3HTQTI5c/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5mb290LW5hdGlv/bmFsLmNvbS8xOC8y/MDI1LzAzL3Bob3Rv/X2FydGljbGUvOTA3/Njc1LzM2NTQxNy8x/MjAwLUwtcXVpcGUt/ZGUtZnJhbmNlLWxh/LXBob3RvLW9mZmlj/aWVsbGUtZGVzLWJs/ZXVzLWF2YW50LWxh/LWNyb2F0aWUuanBn" class="activity-img" alt="4">
-                        <img src="https://imgs.search.brave.com/QcTEVj5nEoHpB4UaVIhyC4m-rKaKNlMIh_0FX9CGeDc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucHJpc21pYy5p/by9mZnQtcmctY29t/bXVuLW5ld3MvWnoz/WnZLOGpRQXJUMUVp/Wl9SYWZhZWxOYWRh/bC1Db3VwZURhdmlz/MjAyNC1Db3Jpbm5l/RHVicmV1aWxGRlQu/anBnP2F1dG89Zm9y/bWF0LGNvbXByZXNz/JnJlY3Q9MCwxLDMw/MDAsMTk5NyZ3PTc2/MCZoPTUwNg" class="activity-img" alt="1">
-                        <img src="https://media.gettyimages.com/id/2058462457/fr/photo/voitures-de-course-conduites-%C3%A0-grande-vitesse-sur-la-piste-de-course.jpg?s=612x612&w=0&k=20&c=njCDxqHGI-bxiEtnISmLvyXKaXUJXke-kzJi2Z3aS5I=" class="activity-img" alt="2">
-                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400" class="activity-img" alt="3">
-                        <img src="https://imgs.search.brave.com/CcfMh9NdoLzsPqHnYEJ9sTlp_9N82x0R7Fr3HTQTI5c/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5mb290LW5hdGlv/bmFsLmNvbS8xOC8y/MDI1LzAzL3Bob3Rv/X2FydGljbGUvOTA3/Njc1LzM2NTQxNy8x/MjAwLUwtcXVpcGUt/ZGUtZnJhbmNlLWxh/LXBob3RvLW9mZmlj/aWVsbGUtZGVzLWJs/ZXVzLWF2YW50LWxh/LWNyb2F0aWUuanBn" class="activity-img" alt="4">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about">
-            <h2 data-key="title-about">À propos</h2>
-            <div class="about-box">
-                <p data-key="about-p1">Actuellement en première année de lycée (Lycée Raymond Queneau), passionné par le développement web et la conception graphique.</p>
-                <br>
-                <p data-key="about-p2">Je suis un développeur et designer minimaliste et polyvalent qui aime créer des outils utiles, esthétiques et intuitifs.</p>
-                <div class="skills-container">
-                    <div class="skill-badge">HTML/CSS<span class="skill-tooltip">Structure et style web.</span></div>
-                    <div class="skill-badge">JavaScript<span class="skill-tooltip">Dynamisme et interactivité.</span></div>
-                    <div class="skill-badge">Linux<span class="skill-tooltip">Système open-source.</span></div>
-                    <div class="skill-badge">UI/UX Design<span class="skill-tooltip">Expérience utilisateur.</span></div>
-                    <div class="skill-badge">Git<span class="skill-tooltip">Versionning de code.</span></div>
-                    <div class="skill-badge">Python<span class="skill-tooltip">IA et Backend.</span></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact">
-            <h2 data-key="title-contact">Contact</h2>
-            <div class="contact-grid">
-                <a href="mailto:rnr.t76@proton.me" class="contact-link" style="animation-delay: 0.1s"><i class="fa-solid fa-envelope"></i> <span data-key="contact-email">Email</span></a>
-                <a href="https://github.com/Zerka-JS" target="_blank" class="contact-link" style="animation-delay: 0.2s"><i class="fa-brands fa-github"></i> GitHub</a>
-                <a href="https://t.me/zerkadev" target="_blank" class="contact-link" style="animation-delay: 0.3s"><i class="fa-brands fa-telegram"></i> Telegram</a>
-                <a href="https://tiktok.com/@rnr.t3" target="_blank" class="contact-link" style="animation-delay: 0.4s"><i class="fa-brands fa-tiktok"></i> TikTok</a>
-                <a href="https://instagram.com/rnr.tino" target="_blank" class="contact-link" style="animation-delay: 0.5s"><i class="fa-brands fa-instagram"></i> Instagram</a>
-                <a href="https://discord.gg/1172884591401508875" target="_blank" class="contact-link" style="animation-delay: 0.6s"><i class="fa-brands fa-discord"></i> Discord</a>
-            </div>
-        </section>
-
-        <footer id="copyright-trigger">
-            <p>&copy; 2026 Rnr.t</p>
-        </footer>
+  <div class="under">
+    <p class="lead" data-t="lead">Développeur et designer minimaliste. J’aime créer des outils utiles, esthétiques et intuitifs, comme REKA, une console de mixage pour Windows. Mon nom est aussi une boucle : lance-la, puis change les touches.</p>
+    <div class="controls">
+      <button class="play" id="play" type="button" data-t="play">Écouter</button>
+      <label class="tempo"><span class="sr">Tempo</span><input id="bpm" type="range" min="70" max="170" value="112"><output id="bpmOut" for="bpm">112 bpm</output></label>
+      <button id="clear" type="button" data-t="clear">Effacer</button>
+      <button id="reset" type="button" data-t="reset" hidden>Remettre mon nom</button>
     </div>
+  </div>
+</header>
 
-    <div id="wumpus-container">
-        <span class="salut-emoji">👋</span>
+<main>
+<section class="band reka" id="reka">
+  <div class="cols">
+    <div>
+      <h2>REKA</h2>
+      <p class="big"><span data-t="reka.what">La console de mixage tout-en-un pour Windows, que je développe avec </span><a href="https://jul1en.pro" target="_blank" rel="noopener">Julien</a>.</p>
+      <p data-t="reka.how">Voicemeeter pour le son, des plugins VST pour les effets, et une seule fenêtre pour tout piloter : faders, VU-mètres, routing en un clic, volume par application et micro synchronisé avec Discord.</p>
+      <p data-t="reka.facts">Écrite en Python. Compatible Voicemeeter Potato et Banana, VST2, VST3 et CLAP. 12 thèmes, mises à jour automatiques.</p>
+      <p class="go"><a class="btn" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe" data-t="reka.get">Télécharger REKA.exe</a><a href="https://github.com/1337133713377/reka" target="_blank" rel="noopener" data-t="code">Voir le code</a></p>
     </div>
+    <img src="assets/reka-console.webp" width="1200" height="998" loading="lazy" alt="La console REKA : six tranches avec effets, routing et faders, et le Master à droite" data-label="alt.console">
+  </div>
+  <div class="suite">
+    <img src="assets/reka-taskbar.webp" width="1280" height="312" loading="lazy" alt="REKA Taskbar : musique en cours, canaux audio, casque et système" data-label="alt.bar">
+    <div>
+      <h3>REKA Taskbar</h3>
+      <p data-t="bar.what">Une barre des tâches pour Windows 10 et 11 reliée à REKA : mini-console, micro, casque, musique, météo.</p>
+      <p class="go"><a href="https://github.com/1337133713377/Rekataskbar/releases/latest" target="_blank" rel="noopener" data-t="get">Télécharger</a><a href="https://github.com/1337133713377/Rekataskbar" target="_blank" rel="noopener" data-t="code">Voir le code</a></p>
+    </div>
+    <div>
+      <h3>reka.help</h3>
+      <p data-t="help.what">Le site de présentation et centre d’aide, bilingue, avec une mini-console interactive.</p>
+      <p class="go"><a href="https://reka.help/" target="_blank" rel="noopener" data-t="visit">Voir le site</a></p>
+    </div>
+  </div>
+</section>
 
-    <script>
-        const IMAGES = { light: "https://i.pinimg.com/736x/72/c9/62/72c962524ba4bb2dc7f9db526830335a.jpg", dark: "https://i.pinimg.com/736x/72/c9/62/72c962524ba4bb2dc7f9db526830335a.jpg" };
-        const translations = {
-            fr: {
-                "subtitle": "Developer & Designer", "nav-projets": "Projets", "nav-apps": "Mes Apps", "nav-langs": "Langages", "nav-ai": "IA", "nav-exp": "Expérience", "nav-discord": "Discord", "nav-others": "Activités", "nav-about": "À propos", "nav-contact": "Contact",
-                "title-projets": "Projets", "title-apps": "Mes Apps", "title-langs": "Langages de Code", "title-ai": "IA Utilisées", "proj1": "Entrée à Epitech", "proj2": "Extension Linux", "title-exp": "Expérience", "exp1": "Développeur Polyvalent", "exp2": "Apprenti Développeur",
-                "title-discord": "Profil Discord", "title-others": "Autres Activités", "others-title": "Plus que du code...", "others-text": "En dehors des écrans et des lignes de code, je m'épanouis dans la création graphique, le sport et l'exploration de nouvelles technologies.",
-                "title-about": "À propos", "about-p1": "Actuellement en première année de lycée (Lycée Raymond Queneau), passionné par le développement web et la conception graphique.", "about-p2": "Je suis un développeur et designer minimaliste et polyvalent qui aime créer des outils utiles, esthétiques et intuitifs.",
-                "title-contact": "Contact", "contact-email": "Email", "app1": "Télégram Searcher", "app1-meta": "Python / Automatisation", "app2": "Bot Protect discord", "app2-meta": "JS / Discord"
-            },
-            en: {
-                "subtitle": "Developer & Designer", "nav-projets": "Projects", "nav-apps": "My Apps", "nav-langs": "Languages", "nav-ai": "AI", "nav-exp": "Experience", "nav-discord": "Discord", "nav-others": "Activities", "nav-about": "About", "nav-contact": "Contact",
-                "title-projets": "Projects", "title-apps": "My Apps", "title-langs": "Coding Languages", "title-ai": "AI Tools Used", "proj1": "Entry to Epitech", "proj2": "Linux Extension", "title-exp": "Experience", "exp1": "Versatile Developer", "exp2": "Apprentice Developer",
-                "title-discord": "Discord Profile", "title-others": "Other Activities", "others-title": "More than just code...", "others-text": "Beyond the screens and lines of code, I thrive in graphic creation, sports, and exploring new technologies.",
-                "title-about": "About", "about-p1": "Currently in my first year of high school (Lycée Raymond Queneau), passionate about web development and graphic design.", "about-p2": "I am a minimalist and versatile developer and designer who loves creating useful, aesthetic, and intuitive tools.",
-                "title-contact": "Contact", "contact-email": "Email", "app1": "Telegram Searcher", "app1-meta": "Python / Automation", "app2": "Discord Protect Bot", "app2-meta": "JS / Discord"
-            }
-        };
-        let currentLang = localStorage.getItem('lang') || 'fr';
-        function updateLanguage() {
-            document.querySelectorAll('[data-key]').forEach(el => {
-                const key = el.getAttribute('data-key');
-                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
-            });
-            document.getElementById('langBtn').textContent = currentLang === 'fr' ? 'EN' : 'FR';
-            localStorage.setItem('lang', currentLang);
-        }
-        document.getElementById('langBtn').addEventListener('click', () => {
-            currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            updateLanguage();
-        });
-        const themeBtn = document.getElementById('themeBtn');
-        const body = document.body;
-        const icon = themeBtn.querySelector('i');
-        const sidebarImg = document.getElementById('sidebarImg');
-        function applyTheme(theme) {
-            if (theme === 'dark') {
-                body.classList.add('dark-theme'); icon.classList.replace('fa-moon', 'fa-sun'); sidebarImg.src = IMAGES.dark;
-            } else {
-                body.classList.remove('dark-theme'); icon.classList.replace('fa-sun', 'fa-moon'); sidebarImg.src = IMAGES.light;
-            }
-        }
-        themeBtn.addEventListener('click', () => {
-            const isDark = body.classList.toggle('dark-theme');
-            applyTheme(isDark ? 'dark' : 'light');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        });
-        const fontBtn = document.getElementById('fontBtn');
-        fontBtn.addEventListener('click', () => {
-            const isCaveat = body.classList.toggle('font-caveat');
-            localStorage.setItem('font', isCaveat ? 'caveat' : 'system');
-        });
-        updateLanguage();
-        applyTheme(localStorage.getItem('theme') || 'light');
-        if (localStorage.getItem('font') === 'caveat') body.classList.add('font-caveat');
-        const copyright = document.getElementById('copyright-trigger');
-        const wumpus = document.getElementById('wumpus-container');
-        copyright.addEventListener('click', () => {
-            wumpus.classList.add('show');
-            setTimeout(() => wumpus.classList.remove('show'), 4000);
-        });
-        copyright.addEventListener('dblclick', () => { body.classList.toggle('matrix-mode'); });
-    </script>
+<section class="band" id="projets">
+  <h2 data-t="projects.title">Mes autres projets</h2>
+  <ul class="tiles">
+    <li style="--t:var(--orange)"><svg data-icon="search" viewBox="0 0 9 9" aria-hidden="true"></svg><h3>Telegram Searcher</h3><p data-t="p1">Python, automatisation</p></li>
+    <li style="--t:var(--yellow)"><svg data-icon="shield" viewBox="0 0 9 9" aria-hidden="true"></svg><h3 data-t="p2.name">Bot Protect Discord</h3><p>JavaScript, Discord</p></li>
+    <li style="--t:var(--machine);--on:var(--white)"><svg data-icon="shell" viewBox="0 0 9 9" aria-hidden="true"></svg><h3 data-t="p3.name">Extension Linux</h3><p data-t="p3">2023 à 2024</p></li>
+  </ul>
+</section>
+
+<section class="band skills" id="competences">
+  <h2 data-t="skills.title">Ce que je sais faire</h2>
+  <dl>
+    <div><dt data-t="s1">Je maîtrise</dt><dd class="big">Python, HTML, CSS, Git, Bash</dd></div>
+    <div><dt data-t="s2">Je connais en partie</dt><dd class="big">JavaScript, C, C++</dd></div>
+    <div><dt data-t="s3">Je pratique aussi</dt><dd class="big">Linux, UI/UX design</dd></div>
+    <div><dt data-t="s4">Les IA que j’utilise</dt><dd class="big">Claude, Gemini, OpenCode, Qwen Code</dd></div>
+  </dl>
+</section>
+
+<section class="band path" id="parcours">
+  <h2 data-t="path.title">Mon parcours</h2>
+  <ol>
+    <li style="--t:var(--orange)"><h3 data-t="x1">Apprenti développeur</h3><p data-t="x1.when">2020 à 2022</p></li>
+    <li style="--t:var(--red)"><h3 data-t="x2">Développeur polyvalent</h3><p data-t="x2.when">Depuis 2022</p></li>
+    <li class="goal"><h3>Epitech</h3><p data-t="x3">Mon objectif. Je suis encore au lycée, et je souhaite y aller ensuite.</p></li>
+  </ol>
+</section>
+
+<section class="band sound" id="son">
+  <h2 data-t="sound.title">Sur mon temps libre, je fais du son</h2>
+  <div class="wave" id="wave" aria-hidden="true"></div>
+  <div class="cols">
+    <p data-t="sound.text">Et quand je ne suis ni sur une boucle ni sur du code : création graphique, sport et nouvelles technologies.</p>
+    <button id="play2" type="button" data-t="play">Écouter</button>
+  </div>
+</section>
+</main>
+
+<section class="band contact" id="contact">
+  <h2>Contact</h2>
+  <p><a class="mail big" href="mailto:rnr.t76@proton.me">rnr.t76@proton.me</a></p>
+  <ul>
+    <li><a href="https://github.com/Zerka-JS" target="_blank" rel="noopener me"><b>GitHub</b><span>Zerka-JS</span></a></li>
+    <li><a href="https://discord.com/users/1172884591401508875" target="_blank" rel="noopener me"><b>Discord</b><span>@xxxxvnx</span></a></li>
+    <li><a href="https://t.me/zerkadev" target="_blank" rel="noopener me"><b>Telegram</b><span>@zerkadev</span></a></li>
+    <li><a href="https://instagram.com/rnr.tino" target="_blank" rel="noopener me"><b>Instagram</b><span>@rnr.tino</span></a></li>
+    <li><a href="https://tiktok.com/@rnr.t3" target="_blank" rel="noopener me"><b>TikTok</b><span>@rnr.t3</span></a></li>
+  </ul>
+  <footer><button id="copy" type="button">© 2026 Rnr.t</button></footer>
+</section>
+
+<div id="hello" aria-hidden="true">👋</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+
+/* ---------- Langue : le français est dans le HTML, l'anglais ici ---------- */
+const en = {
+  'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.path': 'Journey', 'nav.sound': 'Music',
+  'lead': 'Minimalist developer and designer. I like making tools that are useful, good-looking and intuitive, like REKA, a mixing console for Windows. My name is also a loop: play it, then change the keys.',
+  'play': 'Listen', 'stop': 'Stop', 'clear': 'Clear', 'reset': 'Bring my name back',
+  'reka.what': 'The all-in-one mixing console for Windows, which I’m building with ',
+  'reka.how': 'Voicemeeter for the audio, VST plugins for the effects, and a single window to run it all: faders, VU meters, one-click routing, per-app volume and a mic synced with Discord.',
+  'reka.facts': 'Written in Python. Works with Voicemeeter Potato and Banana, VST2, VST3 and CLAP. 12 themes, automatic updates.',
+  'reka.get': 'Download REKA.exe', 'get': 'Download', 'code': 'See the code', 'visit': 'Visit the site',
+  'bar.what': 'A taskbar for Windows 10 and 11 connected to REKA: mini console, mic, headphones, music, weather.',
+  'help.what': 'The showcase site and help centre, bilingual, with an interactive mini console.',
+  'alt.console': 'The REKA console: six strips with effects, routing and faders, and the Master on the right', 'alt.bar': 'REKA Taskbar: music playing, audio channels, headphones and system',
+  'projects.title': 'My other projects', 'p1': 'Python, automation', 'p2.name': 'Discord Protect Bot', 'p3.name': 'Linux extension', 'p3': '2023 to 2024',
+  'skills.title': 'What I can do', 's1': 'I know well', 's2': 'I partly know', 's3': 'I also work with', 's4': 'AI tools I use',
+  'path.title': 'My journey', 'x1': 'Apprentice developer', 'x1.when': '2020 to 2022', 'x2': 'Versatile developer', 'x2.when': 'Since 2022',
+  'x3': 'My goal. I’m still in high school, and I’d like to go there next.',
+  'sound.title': 'In my free time, I make music',
+  'sound.text': 'And when I’m on neither a loop nor code: graphic design, sport and new technology.',
+  'title': 'Rnr.t — Developer and designer', 'theme': 'Switch theme', 'pads': '16-step drum machine spelling the name Rnr.t', 'row': 'Row', 'step': 'step'
+};
+const fr = { 'stop': 'Arrêter', 'title': document.title, 'row': 'Ligne', 'step': 'pas' };
+const texts = document.querySelectorAll('[data-t]'), labels = document.querySelectorAll('[data-label]');
+texts.forEach(e => fr[e.dataset.t] = e.textContent);
+const attr = e => e.tagName === 'IMG' ? 'alt' : 'aria-label';
+labels.forEach(e => fr[e.dataset.label] = e.getAttribute(attr(e)));
+let lang = store.get('lang') === 'en' ? 'en' : 'fr';
+const t = k => (lang === 'en' ? en : fr)[k];
+
+/* ---------- Boîte à rythmes ---------- */
+const NAME = [
+  '##............#.',
+  '#.#...........#.',
+  '#.#.##..##...###',
+  '##..#.#.#.....#.',
+  '#.#.#.#.#.....#.',
+  '#.#.#.#.#.....#.',
+  '#.#.#.#.#..#..##'
+];
+const COLORS = ['var(--red)', 'var(--orange)', 'var(--yellow)', 'var(--white)'];
+const ROWS = 7, STEPS = 16;
+let grid, step = 0, timer = null, nextTime = 0, ctx, master, analyser, noise;
+const loadName = () => grid = NAME.map(r => [...r].map(c => c === '#'));
+loadName();
+
+const pads = [];
+for (let r = 0; r < ROWS; r++) for (let s = 0; s < STEPS; s++) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.tabIndex = r || s ? -1 : 0;
+  b.style.setProperty('--c', COLORS[s >> 2]);
+  b.dataset.r = r; b.dataset.s = s;
+  pads.push(b);
+}
+$('pads').append(...pads);
+const pad = (r, s) => pads[r * STEPS + s];
+
+const wave = Array.from({ length: 64 }, (_, i) => {
+  const e = document.createElement('i');
+  e.style.setProperty('--c', COLORS[i >> 4]);
+  return e;
+});
+$('wave').append(...wave);
+// Au repos, l'onde montre la densité réelle de chaque pas de la boucle.
+const restWave = () => wave.forEach((e, i) => {
+  const hits = grid.reduce((n, row) => n + row[i >> 2], 0);
+  e.style.setProperty('--h', Math.max(.05, hits / ROWS * [1, .72, .45, .26][i & 3]).toFixed(3));
+});
+
+const isName = () => grid.every((row, r) => row.every((v, s) => v === (NAME[r][s] === '#')));
+function paint() {
+  pads.forEach(b => b.setAttribute('aria-pressed', grid[b.dataset.r][b.dataset.s]));
+  $('reset').hidden = isName();
+  $('clear').hidden = !grid.some(r => r.some(Boolean));
+  if (!timer) restWave();
+}
+function setPad(b, v) { grid[b.dataset.r][b.dataset.s] = v; paint(); }
+
+let drawing = null, byMouse = false;
+$('pads').addEventListener('pointerdown', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  byMouse = e.pointerType === 'mouse';
+  if (byMouse) { drawing = !grid[b.dataset.r][b.dataset.s]; setPad(b, drawing); }
+});
+$('pads').addEventListener('pointerover', e => {
+  const b = e.target.closest('button');
+  if (b && drawing !== null) setPad(b, drawing);
+});
+addEventListener('pointerup', () => drawing = null);
+$('pads').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  // La souris est déjà traitée au pointerdown ; ici, le tactile et le clavier.
+  if (!byMouse || e.detail === 0) setPad(b, !grid[b.dataset.r][b.dataset.s]);
+});
+$('pads').addEventListener('keydown', e => {
+  const move = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+  const b = e.target.closest('button'); if (!move || !b) return;
+  e.preventDefault();
+  const n = pad((+b.dataset.r + move[0] + ROWS) % ROWS, (+b.dataset.s + move[1] + STEPS) % STEPS);
+  b.tabIndex = -1; n.tabIndex = 0; n.focus();
+});
+
+/* ---------- Son ---------- */
+function wire(c) {
+  const comp = c.createDynamicsCompressor(), out = c.createGain();
+  out.gain.value = .5; out.connect(comp);
+  const len = c.sampleRate * .2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  return { out, comp, noise: buf };
+}
+function env(c, out, at, peak, len) {
+  const g = c.createGain();
+  g.gain.setValueAtTime(.0001, at);
+  g.gain.exponentialRampToValueAtTime(peak, at + .004);
+  g.gain.exponentialRampToValueAtTime(.0001, at + len);
+  g.connect(out);
+  return g;
+}
+function hit(c, out, noise, row, at) {
+  if (row === 0) {                                   // charleston
+    const n = c.createBufferSource(), f = c.createBiquadFilter();
+    n.buffer = noise; f.type = 'highpass'; f.frequency.value = 7500;
+    n.connect(f).connect(env(c, out, at, .5, .07)); n.start(at); n.stop(at + .1);
+  } else if (row === ROWS - 1) {                     // grosse caisse
+    const o = c.createOscillator();
+    o.frequency.setValueAtTime(150, at); o.frequency.exponentialRampToValueAtTime(46, at + .11);
+    o.connect(env(c, out, at, .95, .34)); o.start(at); o.stop(at + .36);
+  } else {                                           // notes, gamme pentatonique de la mineur
+    const o = c.createOscillator(), f = c.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.value = [0, 659.26, 523.25, 440, 329.63, 220][row];
+    f.type = 'lowpass'; f.frequency.value = 2400;
+    o.connect(f).connect(env(c, out, at, .2, .3)); o.start(at); o.stop(at + .32);
+  }
+}
+const stepLen = () => 60 / $('bpm').value / 4;
+function mark(s) {
+  pads.forEach(b => b.classList.toggle('now', +b.dataset.s === s));
+}
+function tick() {
+  while (nextTime < ctx.currentTime + .12) {
+    const s = step, at = nextTime;
+    grid.forEach((row, r) => { if (row[s]) hit(ctx, master, noise, r, at); });
+    setTimeout(() => { if (timer) mark(s); }, Math.max(0, (at - ctx.currentTime) * 1000));
+    nextTime += stepLen(); step = (step + 1) % STEPS;
+  }
+}
+function drawWave() {
+  if (!timer) return restWave();
+  const d = new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(d);
+  const w = d.length / wave.length;
+  wave.forEach((e, i) => {
+    let m = 0; for (let j = i * w | 0; j < (i + 1) * w; j++) m = Math.max(m, Math.abs(d[j] - 128));
+    e.style.setProperty('--h', Math.max(.05, Math.min(1, m / 70)).toFixed(3));
+  });
+  requestAnimationFrame(drawWave);
+}
+function playLabel() { for (const b of [$('play'), $('play2')]) b.textContent = t(timer ? 'stop' : 'play'); }
+async function toggle() {
+  if (timer) { clearInterval(timer); timer = null; mark(-1); playLabel(); return; }
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const w = wire(ctx); master = w.out; noise = w.noise;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+    w.comp.connect(analyser); analyser.connect(ctx.destination);
+  }
+  step = 0; nextTime = ctx.currentTime + .06;
+  timer = setInterval(tick, 25);
+  ctx.resume(); playLabel(); drawWave();
+}
+$('play').onclick = $('play2').onclick = toggle;
+$('bpm').oninput = () => $('bpmOut').textContent = $('bpm').value + ' bpm';
+$('clear').onclick = () => { grid.forEach(r => r.fill(false)); paint(); };
+$('reset').onclick = () => { loadName(); paint(); $('play').focus(); };
+
+/* ---------- Icônes en touches ---------- */
+const ICONS = {
+  search: ['..###....', '.#...#...', '#.....#..', '#.....#..', '#.....#..', '.#...#...', '..###.#..', '.......#.', '........#'],
+  shield: ['#########', '#####...#', '#####...#', '#####...#', '#####...#', '.####..#.', '.####..#.', '..###.#..', '...###...'],
+  shell: ['.........', '##.......', '.##......', '..##.....', '...##....', '..##.....', '.##......', '##..#####', '.........']
+};
+document.querySelectorAll('[data-icon]').forEach(svg => svg.innerHTML = ICONS[svg.dataset.icon].flatMap((row, y) =>
+  [...row].map((c, x) => c === '#' ? `<rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" rx=".12"/>` : '')).join(''));
+
+/* ---------- Langue, thème, clin d'œil ---------- */
+function applyLang() {
+  root.lang = lang; document.title = t('title');
+  texts.forEach(e => e.textContent = t(e.dataset.t));
+  labels.forEach(e => e.setAttribute(attr(e), t(e.dataset.label)));
+  pads.forEach(b => b.setAttribute('aria-label', `${t('row')} ${+b.dataset.r + 1}, ${t('step')} ${+b.dataset.s + 1}`));
+  $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+  $('lang').setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
+  playLabel();
+}
+$('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang); applyLang(); };
+$('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
+};
+let bye;
+$('copy').onclick = () => { $('hello').classList.add('show'); clearTimeout(bye); bye = setTimeout(() => $('hello').classList.remove('show'), 3000); };
+$('copy').ondblclick = () => root.classList.toggle('matrix');
+
+applyLang(); paint();
+
+// Un seul passage silencieux au chargement, pour montrer que le nom se joue.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let s = 0;
+  const sweep = setInterval(() => { if (timer || s > STEPS) { clearInterval(sweep); if (!timer) mark(-1); return; } mark(s++); }, 90);
+}
+}
+</script>
 </body>
 </html>
