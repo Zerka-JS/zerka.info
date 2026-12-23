@@ -6,370 +6,520 @@
 <title>Rnr.t — Développeur et designer</title>
 <meta name="description" content="Portfolio de Rnr.t, développeur et designer. REKA, une console de mixage pour Windows, des outils Python et Discord, et du son sur le temps libre.">
 <meta property="og:title" content="Rnr.t — Développeur et designer">
-<meta property="og:description" content="Un portfolio posé sur le sable. Chaque galet a sa note.">
+<meta property="og:description" content="REKA, une console de mixage pour Windows, des outils Python et Discord, et du son sur le temps libre.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zerka.info/">
-<meta property="og:image" content="https://zerka.info/assets/partage.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rnr.t écrit avec des galets blancs dans du sable bleu ratissé">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f2ee6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f2ee6'/%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M26 27Q24 50 26 74' stroke-width='24'/%3E%3Cpath d='M53 24Q88 36 53 48' stroke-width='16'/%3E%3Cpath d='M54 69Q61 72 70 78' stroke-width='18'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="assets/icone.png">
-<link rel="preload" href="assets/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#262422">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Crect width='9' height='9' rx='1.5' fill='%23262422'/%3E%3Cpath fill='%23e8472f' d='M2 1h2v1h1v2H4v1h1v3H4V5H3v3H2zM3 2v2h1V2z'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23f4c430'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <script>
-  // Applique la lumière choisie avant le premier rendu.
-  try { if (localStorage.getItem('lumiere') === 'nuit') document.documentElement.dataset.lumiere = 'nuit'; } catch {}
+  // Applique le thème choisi avant le premier rendu.
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
 </script>
 <style>
-@font-face { font-family: Parkinsans; src: url(assets/parkinsans.woff2) format("woff2"); font-weight: 300 800; font-display: swap }
-
-/* ---------- Pigments : un par section ---------- */
-[data-pigment=outremer], [data-p=outremer] { --sol: #1f2ee6; --encre: #ffffff }
-[data-pigment=rose], [data-p=rose] { --sol: #f39dbd; --encre: #22081a }
-[data-pigment=vermillon], [data-p=vermillon] { --sol: #f94725; --encre: #150200 }
-[data-pigment=soufre], [data-p=soufre] { --sol: #f6d90f; --encre: #1a1500 }
-[data-pigment=sel], [data-p=sel] { --sol: #e4e9f2; --encre: #0c1022 }
-[data-pigment=noir], [data-p=noir] { --sol: #17181e; --encre: #f4f5f9 }
-[data-lumiere=nuit] :is([data-pigment], [data-p]) { --encre: #eef1ff }
-[data-lumiere=nuit] :is([data-pigment=outremer], [data-p=outremer])  { --sol: #101a6e }
-[data-lumiere=nuit] :is([data-pigment=rose], [data-p=rose])      { --sol: #58405f }
-[data-lumiere=nuit] :is([data-pigment=vermillon], [data-p=vermillon]) { --sol: #51191f }
-[data-lumiere=nuit] :is([data-pigment=soufre], [data-p=soufre])    { --sol: #57532f }
-[data-lumiere=nuit] :is([data-pigment=sel], [data-p=sel])       { --sol: #505874 }
-[data-lumiere=nuit] :is([data-pigment=noir], [data-p=noir])      { --sol: #0a0b10 }
-[data-lumiere=matrice] :is([data-pigment], [data-p]) { --sol: #001a08; --encre: #7dffa4 }
-
-*, ::before, ::after { box-sizing: border-box; min-width: 0; margin: 0 }
-:root { --bord: max(6.5vw, 22px); --droite: max(6.5vw, 84px); --blanc: #f4f4f7; --noir: #14151b }
-html { scroll-behavior: smooth; background: #1f2ee6; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
-html[data-lumiere=nuit] { background: #101a6e } html[data-lumiere=matrice] { background: #001a08 }
-::selection { background: var(--encre, #fff); color: var(--sol, #1f2ee6) }
-body { font: 500 18px/1.5 Parkinsans, "Trebuchet MS", "Segoe UI", sans-serif; color: #fff; overflow-x: clip; touch-action: pan-y pinch-zoom }
-.jardin { position: relative; isolation: isolate; overflow: clip }
-#sol { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s }
-.gl #sol { opacity: 1 }
-[data-pigment] { color: var(--encre); background: var(--sol); padding: clamp(96px, 15vh, 170px) var(--droite) clamp(96px, 15vh, 170px) var(--bord); position: relative; transition: color 1s }
-.gl [data-pigment] { background: none }
-[data-pigment] > * { max-width: 1400px; margin-inline: auto }
-a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px }
-a:hover { text-decoration-thickness: 4px }
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
-:focus-visible { outline: 3px solid var(--encre, #fff); outline-offset: 5px; border-radius: 12px }
-ul, ol { list-style: none; padding: 0 }
-img, svg { display: block }
-h2, h3, .grand { text-wrap: balance }
-h2 { font-weight: 800; font-size: clamp(46px, 8.2vw, 124px); line-height: .98; letter-spacing: -.035em }
-h3 { font-weight: 750; font-size: clamp(23px, 2.1vw, 30px); line-height: 1.12; letter-spacing: -.015em }
-.grand { font-weight: 650; font-size: clamp(22px, 2.15vw, 31px); line-height: 1.24; letter-spacing: -.012em }
-[hidden], .plat .moteur { display: none !important }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-.bouton { display: inline-block; background: var(--encre); color: var(--sol); font-weight: 700; line-height: 1.2; padding: 16px 28px 17px; border-radius: 99px; text-decoration: none; transition: scale .2s, background-color 1s, color 1s }
-.bouton:hover { scale: 1.045 }
-.bouton:active { scale: .97 }
-.liens { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px }
-.liens a:not(.bouton), .texte { font-weight: 700; padding-block: 10px }
-.texte { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px } .texte:hover { text-decoration-thickness: 4px }
-.cote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(48px, 7vw, 110px); align-items: center }
-
-/* ---------- Galets : dessinés par le moteur, ou en aplat s'il manque ---------- */
-[data-galet] { display: grid; place-items: center; text-align: center; background: var(--blanc); color: var(--noir); border-radius: 46% 54% 52% 48% / 50% 52% 48% 50%; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; position: relative }
-[data-galet=noir] { background: var(--noir); color: #fff }
-.gl [data-galet] { background: none; cursor: grab }
-.gl [data-galet].tenu, .gl .nom path.tenu { cursor: grabbing }
-.nom path { fill: none; stroke: var(--blanc); stroke-linecap: round; pointer-events: stroke; touch-action: pan-y pinch-zoom }
-.gl .nom path { stroke-opacity: 0; cursor: grab }
-html:not(.gl):not(.plat) .nom path { stroke: rgb(6 9 70 / .55) } /* l'empreinte, avant que les galets se posent */
-
-/* ---------- Accueil ---------- */
-.accueil { --h: min(21.2vw, 41svh, 540px); min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding-top: clamp(84px, 13svh, 150px) !important; padding-bottom: clamp(96px, 14svh, 150px) !important }
-.nom { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--h) * .13) calc(var(--h) * .15); width: 100%; max-width: none !important }
-.nom svg { height: var(--h); overflow: visible }
-.dessous { width: min(100%, var(--h) * 3.856); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(48px, 9vw, 150px); align-items: end }
-.dessous .grand { max-width: 24em }
-.aide { white-space: pre-line }
-.dessous .liens { margin-top: 26px }
-
-/* ---------- REKA ---------- */
-.reka { padding-bottom: clamp(80px, 11vh, 130px) }
-.geant { font-size: clamp(104px, 17.6vw, 270px); line-height: .8; letter-spacing: -.055em; margin-left: -.04em }
-.reka .cote .grand { margin: clamp(44px, 5vw, 70px) 0 30px; max-width: 19em }
-.reka p + p { margin-top: 22px }
-.reka .liens { margin-top: 38px !important }
-.console { width: 100%; height: auto; border-radius: 20px; rotate: 2.6deg }
-.barre { max-width: none !important; margin: clamp(90px, 13vh, 150px) calc(-1 * var(--droite)) 0 calc(-1 * var(--bord)); height: clamp(58px, 6.2vw, 92px); overflow: clip; background: #0e1014 }
-.barre img { height: 100%; width: auto; max-width: none; will-change: transform }
-.suite { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(48px, 7vw, 110px); margin-top: clamp(64px, 9vh, 100px) !important }
-.suite h3 { margin-bottom: 16px }
-.suite p:not(.liens) { max-width: 30em }
-.suite .liens { margin-top: 18px !important }
-
-/* ---------- Projets ---------- */
-.projets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(32px, 6vw, 100px); margin-top: clamp(70px, 10vh, 120px); text-align: center }
-.projets li { display: grid; justify-items: center; align-content: start; gap: 0 }
-.projets li:nth-child(2) { margin-top: 90px }
-.projets li:nth-child(3) { margin-top: 24px }
-.pierre { width: min(100%, 300px); aspect-ratio: 1.12 }
-.projets li:nth-child(2) .pierre { aspect-ratio: .96; width: min(100%, 272px) }
-.projets li:nth-child(3) .pierre { aspect-ratio: 1.24; width: min(100%, 316px) }
-.pierre svg { width: 46%; fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round }
-.projets h3 { margin: 44px 0 14px }
-
-/* ---------- Compétences ---------- */
-.tas { margin-top: clamp(50px, 7vh, 80px); display: grid; gap: clamp(44px, 6vh, 64px) }
-.tas > div { display: flex; flex-wrap: wrap; align-items: center; gap: 36px clamp(20px, 2.2vw, 34px); font-size: var(--t) }
-.tas dt { font-size: 18px; font-weight: 650; width: 100%; margin-bottom: 4px }
-.tas dd { padding: .72em .95em .78em; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; min-width: 3.2em; top: calc(var(--y, 0) * 1px) }
-.tas dd:nth-of-type(3n+1) { --y: 8 } .tas dd:nth-of-type(3n+2) { --y: -9 } .tas dd:nth-of-type(4n) { --y: 12 }
-.t1 { --t: clamp(28px, 3.35vw, 47px) } .t2 { --t: clamp(23px, 2.5vw, 36px) } .t3 { --t: clamp(18px, 1.55vw, 22px) }
-.deux { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(48px, 7vw, 110px) !important }
-.deux > div { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 32px clamp(18px, 1.8vw, 28px); font-size: var(--t) }
-
-/* ---------- Parcours : des pas japonais ---------- */
-.gue { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(32px, 6vw, 100px); margin-top: clamp(70px, 10vh, 110px) }
-.gue li:nth-child(2) { margin-top: 110px }
-.gue li:nth-child(3) { margin-top: 220px }
-.gue .pierre { width: min(100%, 320px); aspect-ratio: 1.3 }
-.gue b { font-weight: 800; font-size: clamp(40px, 4.6vw, 66px); letter-spacing: -.04em }
-.gue h3 { margin: 40px 0 14px }
-.creux { display: block; width: min(100%, 320px); aspect-ratio: 1.3; border-radius: 50%; border: 3px dashed currentColor }
-.gl .creux { border-color: transparent }
-
-/* ---------- Son : le disque ---------- */
-.son .cote { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) }
-.son h2 { font-size: clamp(44px, 6.1vw, 92px) }
-.son p { margin-top: 34px; max-width: 31em }
-.disque { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #0c0d11; cursor: pointer }
-.gl .disque { background: none }
-.disque button { position: absolute; inset: 0; margin: auto; width: 25%; height: 25%; border-radius: 50% }
-.disque svg { width: 38%; fill: currentColor }
-.lecteur { margin-top: 30px; min-height: 66px }
-.lecteur iframe { display: block; width: min(100%, 420px); height: 20px; margin-top: 16px; border: 0; border-radius: 4px }
-
-/* ---------- Contact ---------- */
-.mail { display: inline-block; font-weight: 750; font-size: clamp(27px, 5.6vw, 82px); letter-spacing: -.035em; line-height: 1.1; margin-top: clamp(40px, 6vh, 64px); text-decoration-thickness: .06em }
-.reseaux { display: flex; flex-wrap: wrap; gap: 26px clamp(18px, 2vw, 34px); margin-top: clamp(60px, 8vh, 84px) }
-.reseaux a { padding: 26px 34px 28px; text-decoration: none; line-height: 1.25; display: block; font-size: 16px }
-.reseaux b { display: block; font-size: 21px; font-weight: 750; letter-spacing: -.015em }
-.reseaux li:nth-child(even) { margin-top: 18px }
-.ardoise { margin-top: clamp(90px, 12vh, 130px) }
-.ardoise .cadre { height: clamp(300px, 52svh, 520px); margin-top: 34px; border-radius: 28px; cursor: crosshair }
-.ardoise .cadre.arme { touch-action: none }
-.ardoise .liens { margin-top: 44px }
-.accroche { max-width: 27em; margin-top: 14px }
-.pied { margin-top: clamp(70px, 10vh, 110px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px }
-
-/* ---------- Commandes fixes : trois petits galets ---------- */
-.outils { position: fixed; z-index: 5; top: max(18px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); display: flex; gap: 10px }
-.outils button, .ouvrir { width: 48px; height: 46px; display: grid; place-items: center; color: var(--noir); font-weight: 750; font-size: 16px; border-radius: 48% 52% 50% 50% / 53% 49% 51% 47%; background: radial-gradient(130% 120% at 30% 18%, #fff 30%, #d9dbe6 78%, #aab0c6); box-shadow: 0 1px 1px rgb(6 8 40 / .35), 3px 6px 9px rgb(6 8 40 / .38); transition: translate .2s, box-shadow .2s }
-.outils button:focus-visible, .ouvrir:focus-visible { outline-offset: 0; box-shadow: 0 0 0 6px var(--noir) }
-.outils button:hover { translate: 0 -2px; box-shadow: 0 1px 1px rgb(6 8 40 / .3), 5px 10px 14px rgb(6 8 40 / .34) }
-.outils button:nth-child(2) { border-radius: 52% 48% 47% 53% / 48% 53% 47% 52% }
-.outils svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
-
-/* ---------- Carotte : une coupe du sol, qui sert de menu ---------- */
-.carotte { position: fixed; z-index: 4; right: max(27px, env(safe-area-inset-right)); top: 54%; translate: 0 -50%; height: min(58svh, 460px); width: 16px }
-.carotte ol { height: 100%; display: flex; flex-direction: column; border-radius: 99px; box-shadow: 0 0 0 3px rgb(255 255 255 / .92), 3px 6px 10px 2px rgb(6 8 40 / .4) }
-.carotte li { flex: var(--p, 1) 1 0; background: var(--sol); position: relative }
-.carotte li:first-child { border-radius: 99px 99px 0 0 } .carotte li:last-child { border-radius: 0 0 99px 99px }
-.carotte a { position: absolute; inset: 0 -14px; text-decoration: none }
-.carotte span { position: absolute; right: calc(100% + 6px); top: 50%; translate: 10px -50%; white-space: nowrap; font-weight: 700; font-size: 16px; line-height: 1; padding: 9px 15px 10px; border-radius: 99px; background: #fff; color: var(--noir); opacity: 0; pointer-events: none; transition: opacity .18s, translate .25s }
-.carotte:hover span, .carotte:focus-within span { opacity: 1; translate: 0 -50% }
-.carotte a:hover span, .carotte a:focus-visible span { background: var(--noir); color: #fff }
-.repere { position: absolute; left: 50%; top: calc(var(--ou, 0) * 100%); width: 32px; height: 26px; margin: -13px 0 0 -16px; border-radius: 48% 52% 50% 50% / 53% 49% 51% 47%; background: radial-gradient(130% 120% at 30% 18%, #fff 30%, #d9dbe6 78%, #aab0c6); box-shadow: 0 1px 1px rgb(6 8 40 / .35), 2px 4px 6px rgb(6 8 40 / .4); cursor: grab; touch-action: none }
-.ouvrir { display: none }
-
-/* ---------- Écrans étroits ---------- */
-@media (max-width: 960px) {
-  .cote, .son .cote, .dessous, .suite { grid-template-columns: minmax(0, 1fr) }
-  .dessous { gap: 44px; align-items: start }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1b1918);
+  --ink: light-dark(#211f1d, #f3f1ec);
+  --soft: light-dark(#5e5954, #b3ada5);
+  --line: light-dark(#d9d5cf, #45413d);
+  --machine: #262422;
+  --key: #3a3734;
+  --red: #d93c26;
+  --orange: #f07f2a;
+  --yellow: #f4c430;
+  --white: #f3f1ec;
+  --dark: #211f1d;
 }
-@media (max-width: 700px) {
-  body { font-size: 17px }
-  :root { --droite: var(--bord) }
-  .accueil { --h: min((100vw - 2 * var(--bord)) / 1.95, 27svh); padding-top: 28px !important; gap: 36px }
-  .dessous { width: 100% }
-  .projets, .gue, .deux { grid-template-columns: minmax(0, 1fr) }
-  .projets li, .projets li:nth-child(n), .gue li:nth-child(n) { margin-top: 0 }
-  .projets { gap: 72px }
-  .projets li:nth-child(1) { justify-items: start; text-align: left } .projets li:nth-child(2) { justify-items: end; text-align: right }
-  .pierre, .projets .pierre:nth-child(n) { width: 220px }
-  .gue { gap: 72px } .gue li:nth-child(2) { margin-left: 22% } .gue .pierre, .creux { width: 210px }
-  .reseaux a { padding: 20px 26px 22px }
-  .outils { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px }
-  .carotte { right: auto; left: 16px; top: auto; bottom: max(16px, env(safe-area-inset-bottom)); translate: none; width: auto; height: auto }
-  .repere { display: none }
-  .ouvrir { display: grid; position: relative; z-index: 2; width: auto; height: 46px; padding: 0 20px; display: flex; gap: 10px; align-items: center; border-radius: 99px }
-  .carotte ol { position: fixed; inset: 0; height: 100dvh; border-radius: 0; box-shadow: none; translate: 0 100%; visibility: hidden; transition: translate .55s cubic-bezier(.2, .8, .2, 1), visibility .55s }
-  .carotte.ouverte ol { translate: none; visibility: visible }
-  .carotte li:nth-child(n) { flex: 1; border-radius: 0 }
-  .carotte li:nth-child(n):last-child { flex: 1 0 74px } .carotte li:last-child a { padding-bottom: 74px }
-  .carotte a { inset: 0; display: flex; align-items: center; padding-inline: 24px; color: var(--encre) }
-  .carotte span, .carotte:hover span, .carotte:focus-within span, .carotte a:hover span, .carotte a:focus-visible span { position: static; translate: none; opacity: 1; background: none; color: inherit; padding: 0; font-size: clamp(30px, 10vw, 46px); font-weight: 800; letter-spacing: -.035em }
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+:root.matrix {
+  --bg: #000; --ink: #00ff41; --soft: #00b32d; --line: #00591a; --machine: #001a06; --key: #00330f;
+  --red: #008f24; --orange: #00b32d; --yellow: #00d636; --white: #7dff9c; --dark: #001a06;
+}
+*, ::before { box-sizing: border-box; min-width: 0; margin: 0 }
+html { scroll-behavior: smooth }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif; overflow-x: clip }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 3px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+h2, h3, .big { font-stretch: 125%; font-weight: 750; line-height: 1.06; letter-spacing: -.015em; text-wrap: balance }
+h2 { font-size: clamp(32px, 4.6vw, 52px); margin-bottom: clamp(28px, 4vw, 52px) }
+.band { padding: clamp(56px, 8vw, 112px) max(5vw, 16px) }
+.band > *, .hero > * { max-width: 1240px; margin-inline: auto }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* Accueil : le nom, écrit sur une boîte à rythmes de 16 pas */
+.hero { background: var(--machine); color: var(--white); padding: 0 max(5vw, 16px) clamp(28px, 4vw, 48px) }
+.top { display: flex; align-items: center; gap: 8px 28px; min-height: 80px }
+.top nav { display: flex; gap: 24px; margin-left: auto }
+.top nav a { text-decoration: none; padding-block: 10px }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px }
+.site { font-weight: 700; font-stretch: 125%; text-decoration: none }
+.tools { display: flex; gap: 8px }
+.tools button { width: 44px; height: 44px; border: 0; border-radius: 6px; background: var(--key); font-weight: 600; display: grid; place-items: center }
+.tools button:hover, .controls button:not(.play):hover { background: #504c48 }
+.pads { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: clamp(3px, .55vw, 8px); height: clamp(230px, 100svh - 338px, 560px); touch-action: pan-y }
+.pads button { border: 0; padding: 0; border-radius: clamp(3px, .5vw, 7px); background: var(--key); transition: background-color .25s }
+.pads button:hover { background: #504c48 }
+.pads button[aria-pressed=true] { background: var(--c); box-shadow: inset 0 -.35em 0 rgb(0 0 0 / .16) }
+.pads button.now { background: #504c48; transition: none }
+.pads button.now[aria-pressed=true] { background: color-mix(in srgb, var(--c) 45%, #fff); transform: scale(1.06) }
+.under { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding-top: clamp(22px, 3vw, 36px) }
+.lead { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.35; max-width: 34em; text-wrap: pretty }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px }
+.controls button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--key); font-weight: 600 }
+.controls .play { background: var(--white); color: var(--dark); min-width: 118px }
+.controls .play:hover { background: #fff }
+.tempo { display: flex; align-items: center; gap: 12px; min-height: 48px }
+.tempo output { font-variant-numeric: tabular-nums; min-width: 4.2em }
+input[type=range] { accent-color: var(--orange); width: 120px; height: 44px }
+
+/* REKA */
+.reka { background: var(--red); color: #fff }
+.reka .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 40px clamp(32px, 5vw, 72px); align-items: center }
+.reka h2 { font-size: clamp(64px, 11vw, 148px); line-height: .86; letter-spacing: -.045em; margin-bottom: clamp(20px, 2.4vw, 32px); text-indent: -.06em }
+.reka .big { font-size: clamp(23px, 2.2vw, 30px); line-height: 1.2; margin-bottom: 18px }
+.reka p + p { margin-top: 12px }
+.reka img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 14px 0 rgb(0 0 0 / .18) }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px }
+.go a { padding-block: 10px; font-weight: 600 }
+.reka .go .btn { background: #fff; color: #211f1d; border-radius: 6px; padding: 12px 20px; text-decoration: none }
+.reka .go .btn:hover { background: #211f1d; color: #fff }
+.suite { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .8fr) minmax(0, .7fr); gap: 32px clamp(24px, 3.4vw, 48px); padding-top: clamp(48px, 6vw, 80px) }
+.suite img { border-radius: 8px; align-self: center }
+.suite h3 { font-size: 23px; margin-bottom: 8px }
+
+/* Projets */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0 }
+.tiles li { background: var(--t); color: var(--on, var(--dark)); border-radius: 8px; padding: clamp(20px, 2.2vw, 30px); display: flex; flex-direction: column; min-height: clamp(300px, 34vw, 430px) }
+.tiles svg { width: min(62%, 210px); height: auto; margin-bottom: auto; fill: currentColor }
+.tiles h3 { font-size: clamp(23px, 2.2vw, 30px); margin: 28px 0 6px }
+
+/* Compétences */
+.skills { padding-top: 0 }
+.skills dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) 64px }
+.skills dt { color: var(--soft); margin-bottom: 8px }
+.skills dd { font-size: clamp(25px, 3vw, 38px); line-height: 1.16 }
+
+/* Parcours */
+.path { padding-top: 0 }
+.path ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.path li::before { content: ""; display: block; height: clamp(56px, 7vw, 92px); border-radius: 8px; background: var(--t); box-shadow: inset 0 -8px 0 rgb(0 0 0 / .14); margin-bottom: 20px }
+.path li.goal::before { background: none; box-shadow: none; border: 3px dashed var(--ink) }
+.path h3 { font-size: clamp(22px, 2.1vw, 28px); margin-bottom: 6px }
+.path p { color: var(--soft); max-width: 30em }
+
+/* Son */
+.sound { background: var(--machine); color: var(--white) }
+.sound h2 { margin-bottom: 28px }
+.wave { display: flex; align-items: center; gap: clamp(2px, .4vw, 6px); height: clamp(130px, 20vw, 250px); margin-bottom: 32px }
+.wave { cursor: pointer }
+.wave i { flex: 1; height: 100%; border-radius: 99px; background: var(--c); transform: scaleY(var(--h, .06)); transition: opacity .2s }
+.wave i.off { opacity: .28 }
+.sound .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px 64px; align-items: center }
+.sound p { max-width: 38em }
+.player { min-height: 166px; display: grid; align-items: center }
+.player iframe { display: block; width: 100%; height: 166px; border: 0; border-radius: 6px }
+.sound button { margin-top: 20px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--white); color: var(--dark); font-weight: 600 }
+
+/* Contact */
+.contact { background: var(--yellow); color: var(--dark); padding-bottom: 32px }
+.contact .mail { display: inline-block; font-size: clamp(25px, 5.4vw, 68px); margin-bottom: clamp(32px, 5vw, 64px); text-decoration-thickness: 3px }
+.contact .mail:hover { text-decoration-thickness: 6px }
+.contact ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px }
+.contact li a { display: block; padding-block: 12px; border-top: 3px solid var(--dark); text-decoration: none; min-height: 84px }
+.contact li a:hover b { text-decoration: underline; text-decoration-thickness: 3px }
+.contact li b { display: block; font-size: 19px }
+.contact li span { overflow-wrap: anywhere }
+footer { padding-top: clamp(40px, 6vw, 80px) }
+footer button { background: none; border: 0; padding: 12px 0 }
+#hello { position: fixed; right: 40px; bottom: 24px; font-size: 80px; line-height: 1; transform: translateY(200%); visibility: hidden; transition: transform .5s cubic-bezier(.2, .9, .3, 1.2), visibility .5s; pointer-events: none }
+#hello.show { transform: none; visibility: visible }
+
+@media (max-width: 860px) {
+  .top { flex-wrap: wrap; padding-top: 10px }
+  .top .tools { margin-left: auto }
+  .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; gap: 22px; padding-bottom: 8px; scrollbar-width: none }
+  .top nav a { flex: none }
+  .pads { height: clamp(230px, 46vw, 400px) }
+  .under, .reka .cols, .sound .cols { grid-template-columns: minmax(0, 1fr) }
+  .controls { justify-content: flex-start }
+  .suite { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .suite img { grid-column: 1 / -1 }
+  .contact ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 640px) {
+  .tiles, .skills dl, .path ol, .suite { grid-template-columns: minmax(0, 1fr) }
+  .tiles li { min-height: 0 }
+  .tiles svg { width: 128px }
+  .path ol { gap: 32px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  *, ::before, ::after { transition: none !important }
+  * { transition: none !important }
 }
 </style>
-<noscript><style>.moteur, .outils, .ouvrir, .repere { display: none !important } .nom path { stroke: var(--blanc) !important }</style></noscript>
 </head>
 <body>
 
-<div class="jardin">
-<canvas id="sol" aria-hidden="true"></canvas>
+<header class="hero" id="top">
+  <div class="top">
+    <a class="site" href="#top">zerka.info</a>
+    <nav aria-label="Sections">
+      <a href="#reka">REKA</a>
+      <a href="#projets" data-t="nav.projects">Projets</a>
+      <a href="#competences" data-t="nav.skills">Compétences</a>
+      <a href="#parcours" data-t="nav.path">Parcours</a>
+      <a href="#son" data-t="nav.sound">Son</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button id="lang" type="button" aria-label="Switch to English">EN</button>
+      <button id="theme" type="button" aria-label="Changer de thème" data-label="theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
 
-<header class="accueil" id="accueil" data-pigment="outremer" data-onde="24">
-  <h1 class="nom">
-    <span class="sr">Rnr.t</span>
-    <!-- Un trait = un galet. Déplace un point, le sable suit. -->
-    <svg viewBox="0 0 180 102" aria-hidden="true">
-      <path d="M17 18 Q14 50 17 84" stroke-width="34"/>
-      <path d="M51 17 Q80 31 51 45" stroke-width="29"/>
-      <path d="M52 77 Q61 80 71 87" stroke-width="26"/>
-      <path d="M113 50 Q112 68 113 86" stroke-width="30"/>
-      <path d="M146 53 Q166 48 164 86" stroke-width="29"/>
-    </svg>
-    <svg viewBox="0 0 198 102" aria-hidden="true">
-      <path d="M15 50 Q16 68 15 86" stroke-width="30"/>
-      <path d="M45 48 Q48.5 48 52 48" stroke-width="25"/>
-      <path d="M84 88 Q84.5 87.6 85 88" stroke-width="26"/>
-      <path d="M145 16 Q143 50 146 86" stroke-width="30"/>
-      <path d="M115 43 Q116 43 117 43" stroke-width="20"/>
-      <path d="M173 43 Q177 43 183 43" stroke-width="22"/>
-    </svg>
-  </h1>
-  <div class="dessous">
-    <p class="grand"><span data-texte data-t="lead">Développeur et designer minimaliste. J’aime créer des outils utiles, esthétiques et intuitifs, comme REKA, une console de mixage pour Windows.</span></p>
-    <div class="moteur">
-      <p class="aide" data-texte data-t="hint">Chaque galet a sa note.&#10;Touche, déplace, ratisse.</p>
-      <p class="liens"><button class="bouton" id="jouer" type="button" data-calme="8" data-t="play">Écouter mon nom</button></p>
+  <h1 class="sr">Rnr.t</h1>
+  <div class="pads" id="pads" role="group" aria-label="Boîte à rythmes de 16 pas qui dessine le nom Rnr.t" data-label="pads"></div>
+
+  <div class="under">
+    <p class="lead" data-t="lead">Développeur et designer minimaliste. J’aime créer des outils utiles, esthétiques et intuitifs, comme REKA, une console de mixage pour Windows. Mon nom est aussi une boucle : lance-la, puis change les touches.</p>
+    <div class="controls">
+      <button class="play" id="play" type="button" data-t="play">Écouter</button>
+      <label class="tempo"><span class="sr">Tempo</span><input id="bpm" type="range" min="70" max="170" value="112"><output id="bpmOut" for="bpm">112 bpm</output></label>
+      <button id="clear" type="button" data-t="clear">Effacer</button>
+      <button id="reset" type="button" data-t="reset" hidden>Remettre mon nom</button>
     </div>
   </div>
 </header>
 
 <main>
-<section class="reka" id="reka" data-pigment="rose" data-onde="20">
-  <div class="cote">
+<section class="band reka" id="reka">
+  <div class="cols">
     <div>
-      <h2 class="geant" data-geant>REKA</h2>
-      <p class="grand" data-texte><span data-t="reka.what">La console de mixage tout-&#8288;en-&#8288;un pour Windows, que je développe avec </span><a href="https://jul1en.pro" target="_blank" rel="noopener">Julien</a>.</p>
-      <p data-texte data-t="reka.how">Voicemeeter pour le son, des plugins VST pour les effets, et une seule fenêtre pour tout piloter : faders, VU-mètres, routing en un clic, volume par application et micro synchronisé avec Discord.</p>
-      <p data-texte data-t="reka.facts">Écrite en Python. Compatible Voicemeeter Potato et Banana, VST2, VST3 et CLAP. 12 thèmes, mises à jour automatiques.</p>
-      <p class="liens"><a class="bouton" data-calme="8" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe" data-t="reka.get">Télécharger REKA.exe</a><a data-texte href="https://github.com/1337133713377/reka" target="_blank" rel="noopener" data-t="code">Voir le code</a></p>
+      <h2>REKA</h2>
+      <p class="big"><span data-t="reka.what">La console de mixage tout-en-un pour Windows, que je développe avec </span><a href="https://jul1en.pro" target="_blank" rel="noopener">Julien</a>.</p>
+      <p data-t="reka.how">Voicemeeter pour le son, des plugins VST pour les effets, et une seule fenêtre pour tout piloter : faders, VU-mètres, routing en un clic, volume par application et micro synchronisé avec Discord.</p>
+      <p data-t="reka.facts">Écrite en Python. Compatible Voicemeeter Potato et Banana, VST2, VST3 et CLAP. 12 thèmes, mises à jour automatiques.</p>
+      <p class="go"><a class="btn" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe" data-t="reka.get">Télécharger REKA.exe</a><a href="https://github.com/1337133713377/reka" target="_blank" rel="noopener" data-t="code">Voir le code</a></p>
     </div>
-    <img class="console" data-dalle="20" data-angle="2.6" src="assets/reka-console.webp" width="1200" height="998" alt="La console REKA : six tranches avec effets, routing et faders, et le Master à droite" data-label="alt.console">
+    <img src="assets/reka-console.webp" width="1200" height="998" loading="lazy" alt="La console REKA : six tranches avec effets, routing et faders, et le Master à droite" data-label="alt.console">
   </div>
-  <div class="barre" data-dalle="14"><img id="barre" src="assets/reka-barre.webp" width="3840" height="84" alt="REKA Taskbar : applications, musique en cours, canaux audio, casque et système" data-label="alt.bar"></div>
   <div class="suite">
+    <img src="assets/reka-taskbar.webp" width="1280" height="312" loading="lazy" alt="REKA Taskbar : musique en cours, canaux audio, casque et système" data-label="alt.bar">
     <div>
-      <h3 data-texte>REKA Taskbar</h3>
-      <p data-texte data-t="bar.what">Une barre des tâches pour Windows 10 et 11 reliée à REKA : mini-console, micro, casque, musique, météo.</p>
-      <p class="liens"><a data-texte href="https://github.com/1337133713377/Rekataskbar/releases/latest" target="_blank" rel="noopener" data-t="get">Télécharger</a><a data-texte href="https://github.com/1337133713377/Rekataskbar" target="_blank" rel="noopener" data-t="code">Voir le code</a></p>
+      <h3>REKA Taskbar</h3>
+      <p data-t="bar.what">Une barre des tâches pour Windows 10 et 11 reliée à REKA : mini-console, micro, casque, musique, météo.</p>
+      <p class="go"><a href="https://github.com/1337133713377/Rekataskbar/releases/latest" target="_blank" rel="noopener" data-t="get">Télécharger</a><a href="https://github.com/1337133713377/Rekataskbar" target="_blank" rel="noopener" data-t="code">Voir le code</a></p>
     </div>
     <div>
-      <h3 data-texte>reka.help</h3>
-      <p data-texte data-t="help.what">Le site de présentation et centre d’aide, bilingue, avec une mini-console interactive.</p>
-      <p class="liens"><a data-texte href="https://reka.help/" target="_blank" rel="noopener" data-t="visit">Voir le site</a></p>
+      <h3>reka.help</h3>
+      <p data-t="help.what">Le site de présentation et centre d’aide, bilingue, avec une mini-console interactive.</p>
+      <p class="go"><a href="https://reka.help/" target="_blank" rel="noopener" data-t="visit">Voir le site</a></p>
     </div>
   </div>
 </section>
 
-<section id="projets" data-pigment="vermillon" data-onde="26">
-  <h2 data-geant data-t="projects.title">Mes autres projets</h2>
-  <ul class="projets">
-    <li>
-      <div class="pierre" data-galet="blanc"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="28"/><path d="M63 63 86 86"/></svg></div>
-      <h3 data-texte>Telegram Searcher</h3><p data-texte data-t="p1">Python, automatisation</p>
-    </li>
-    <li>
-      <div class="pierre" data-galet="blanc"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 84 22V48C84 70 70 84 50 92 30 84 16 70 16 48V22Z"/><path d="M36 50 46 61 65 39"/></svg></div>
-      <h3 data-texte data-t="p2.name">Bot Protect Discord</h3><p data-texte>JavaScript, Discord</p>
-    </li>
-    <li>
-      <div class="pierre" data-galet="blanc"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 26 42 50 14 74M52 76H88"/></svg></div>
-      <h3 data-texte data-t="p3.name">Extension Linux</h3><p data-texte data-t="p3">2023 à 2024</p>
-    </li>
+<section class="band" id="projets">
+  <h2 data-t="projects.title">Mes autres projets</h2>
+  <ul class="tiles">
+    <li style="--t:var(--orange)"><svg data-icon="search" viewBox="0 0 9 9" aria-hidden="true"></svg><h3>Telegram Searcher</h3><p data-t="p1">Python, automatisation</p></li>
+    <li style="--t:var(--yellow)"><svg data-icon="shield" viewBox="0 0 9 9" aria-hidden="true"></svg><h3 data-t="p2.name">Bot Protect Discord</h3><p>JavaScript, Discord</p></li>
+    <li style="--t:var(--machine);--on:var(--white)"><svg data-icon="shell" viewBox="0 0 9 9" aria-hidden="true"></svg><h3 data-t="p3.name">Extension Linux</h3><p data-t="p3">2023 à 2024</p></li>
   </ul>
 </section>
 
-<section id="competences" data-pigment="soufre" data-onde="19">
-  <h2 data-geant data-t="skills.title">Ce que je sais faire</h2>
-  <dl class="tas">
-    <div class="t1"><dt data-texte data-t="s1">Je maîtrise</dt><dd data-galet="noir">Python</dd><dd data-galet="noir">HTML</dd><dd data-galet="noir">CSS</dd><dd data-galet="noir">Git</dd><dd data-galet="noir">Bash</dd></div>
-    <div class="deux">
-      <div class="t2"><dt data-texte data-t="s2">Je connais en partie</dt><dd data-galet="noir">JavaScript</dd><dd data-galet="noir">C</dd><dd data-galet="noir">C++</dd></div>
-      <div class="t2"><dt data-texte data-t="s3">Je pratique aussi</dt><dd data-galet="noir">Linux</dd><dd data-galet="noir">UI/UX design</dd></div>
-    </div>
-    <div class="t3"><dt data-texte data-t="s4">Les IA que j’utilise</dt><dd data-galet="noir">Claude</dd><dd data-galet="noir">Gemini</dd><dd data-galet="noir">OpenCode</dd><dd data-galet="noir">Qwen Code</dd></div>
+<section class="band skills" id="competences">
+  <h2 data-t="skills.title">Ce que je sais faire</h2>
+  <dl>
+    <div><dt data-t="s1">Je maîtrise</dt><dd class="big">Python, HTML, CSS, Git, Bash</dd></div>
+    <div><dt data-t="s2">Je connais en partie</dt><dd class="big">JavaScript, C, C++</dd></div>
+    <div><dt data-t="s3">Je pratique aussi</dt><dd class="big">Linux, UI/UX design</dd></div>
+    <div><dt data-t="s4">Les IA que j’utilise</dt><dd class="big">Claude, Gemini, OpenCode, Qwen Code</dd></div>
   </dl>
 </section>
 
-<section id="parcours" data-pigment="sel" data-onde="24">
-  <h2 data-geant data-t="path.title">Mon parcours</h2>
-  <ol class="gue">
-    <li><div class="pierre" data-galet="noir"><b>2020</b></div><h3 data-texte data-t="x1">Apprenti développeur</h3><p data-texte data-t="x1.when">Jusqu’en 2022.</p></li>
-    <li><div class="pierre" data-galet="noir"><b>2022</b></div><h3 data-texte data-t="x2">Développeur polyvalent</h3><p data-texte data-t="x2.when">Depuis, et toujours.</p></li>
-    <li><div class="creux" data-creux></div><h3 data-texte>Epitech</h3><p data-texte data-t="x3">Mon objectif. Je suis encore au lycée, mais la place est prête.</p></li>
+<section class="band path" id="parcours">
+  <h2 data-t="path.title">Mon parcours</h2>
+  <ol>
+    <li style="--t:var(--orange)"><h3 data-t="x1">Apprenti développeur</h3><p data-t="x1.when">2020 à 2022</p></li>
+    <li style="--t:var(--red)"><h3 data-t="x2">Développeur polyvalent</h3><p data-t="x2.when">Depuis 2022</p></li>
+    <li class="goal"><h3>Epitech</h3><p data-t="x3">Mon objectif. Je suis encore au lycée, et je souhaite y aller ensuite.</p></li>
   </ol>
 </section>
 
-<section class="son" id="son" data-pigment="noir" data-onde="22">
-  <div class="cote">
+<section class="band sound" id="son">
+  <h2 data-t="sound.title">Sur mon temps libre, je fais du son</h2>
+  <div class="wave" id="wave" aria-hidden="true"></div>
+  <div class="cols">
     <div>
-      <h2 data-geant data-t="sound.title">Sur mon temps libre, je fais du son</h2>
-      <p data-texte data-t="sound.what">Voici Liberty, gravé dans le sable : la profondeur du sillon suit la vraie forme d’onde du morceau. Appuie au centre pour le lancer.</p>
-      <p data-texte data-t="sound.text">Et quand je ne suis ni sur une boucle ni sur du code : création graphique, sport et nouvelles technologies.</p>
-      <div class="lecteur" id="lecteur" data-calme="8"><a href="https://soundcloud.com/zerka-256240219/zerka-liberty" target="_blank" rel="noopener" data-t="sc">Liberty, sur SoundCloud</a></div>
+      <p data-t="sound.text">Et quand je ne suis ni sur une boucle ni sur du code : création graphique, sport et nouvelles technologies.</p>
+      <button id="play2" type="button" data-t="listen">Écouter Liberty</button>
     </div>
-    <div class="disque" id="disque" data-disque=".27"><button id="lire" type="button" data-galet="blanc" aria-label="Écouter Liberty" data-label="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/></svg></button></div>
+    <div class="player" id="player"><a href="https://soundcloud.com/zerka-256240219/zerka-liberty" target="_blank" rel="noopener" data-t="sc">Liberty, sur SoundCloud</a></div>
   </div>
-</section>
-
-<section class="contact" id="contact" data-pigment="outremer" data-onde="24">
-  <h2 data-geant data-t="contact.title">Écris-moi</h2>
-  <p><a class="mail" data-geant href="mailto:rnr.t76@proton.me">rnr.t76@proton.me</a></p>
-  <ul class="reseaux">
-    <li><a data-galet="blanc" href="https://github.com/Zerka-JS" target="_blank" rel="noopener me"><b>GitHub</b>Zerka-JS</a></li>
-    <li><a data-galet="blanc" href="https://discord.com/users/1503027651760230420" target="_blank" rel="noopener me"><b>Discord</b>@ultracoding</a></li>
-    <li><a data-galet="blanc" href="https://t.me/zerkadev" target="_blank" rel="noopener me"><b>Telegram</b>@zerkadev</a></li>
-    <li><a data-galet="blanc" href="https://instagram.com/rnr.tino" target="_blank" rel="noopener me"><b>Instagram</b>@rnr.tino</a></li>
-    <li><a data-galet="blanc" href="https://tiktok.com/@rnr.t3" target="_blank" rel="noopener me"><b>TikTok</b>@rnr.t3</a></li>
-  </ul>
-  <div class="ardoise moteur">
-    <h3 class="grand" data-texte data-t="slate.title">Ou écris dans le sable</h3>
-    <p class="accroche" data-texte data-t="slate.how">Laisse-moi un mot avec le doigt ou la souris, puis envoie-moi l’image où tu veux.</p>
-    <div class="cadre" id="cadre" data-calme="0" data-libre></div>
-    <p class="liens"><button class="bouton" id="armer" type="button" data-calme="8" data-t="slate.arm" hidden>Écrire ici</button><button class="bouton" id="garder" type="button" data-calme="8" data-t="slate.save">Enregistrer l’image</button><button class="texte" id="lisser" type="button" data-texte data-t="slate.clear">Lisser le sable</button></p>
-  </div>
-  <footer class="pied"><button id="copy" type="button" data-texte>© 2026 Rnr.t</button></footer>
 </section>
 </main>
-</div>
 
-<div class="outils">
-  <button id="muet" type="button" aria-label="Couper le son" data-label="mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5M8.5 6.5v11M13 3.5v17M17.5 8v8M21 10.5v3"/></svg></button>
-  <button id="langue" type="button" aria-label="Switch to English">EN</button>
-  <button id="lumiere" type="button" aria-label="Passer la nuit" data-label="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
-</div>
+<section class="band contact" id="contact">
+  <h2>Contact</h2>
+  <p><a class="mail big" href="mailto:rnr.t76@proton.me">rnr.t76@proton.me</a></p>
+  <ul>
+    <li><a href="https://github.com/Zerka-JS" target="_blank" rel="noopener me"><b>GitHub</b><span>Zerka-JS</span></a></li>
+    <li><a href="https://discord.com/users/1503027651760230420" target="_blank" rel="noopener me"><b>Discord</b><span>@ultracoding</span></a></li>
+    <li><a href="https://t.me/zerkadev" target="_blank" rel="noopener me"><b>Telegram</b><span>@zerkadev</span></a></li>
+    <li><a href="https://instagram.com/rnr.tino" target="_blank" rel="noopener me"><b>Instagram</b><span>@rnr.tino</span></a></li>
+    <li><a href="https://tiktok.com/@rnr.t3" target="_blank" rel="noopener me"><b>TikTok</b><span>@rnr.t3</span></a></li>
+  </ul>
+  <footer><button id="copy" type="button">© 2026 Rnr.t</button></footer>
+</section>
 
-<nav class="carotte" id="nav" aria-label="Sections">
-  <button class="ouvrir" id="ouvrir" type="button" aria-expanded="false" data-t="menu">Menu</button>
-  <ol>
-    <li data-p="outremer"><a href="#accueil"><span data-t="nav.home">Accueil</span></a></li>
-    <li data-p="rose"><a href="#reka"><span>REKA</span></a></li>
-    <li data-p="vermillon"><a href="#projets"><span data-t="nav.projects">Projets</span></a></li>
-    <li data-p="soufre"><a href="#competences"><span data-t="nav.skills">Compétences</span></a></li>
-    <li data-p="sel"><a href="#parcours"><span data-t="nav.path">Parcours</span></a></li>
-    <li data-p="noir"><a href="#son"><span data-t="nav.sound">Son</span></a></li>
-    <li data-p="outremer"><a href="#contact"><span>Contact</span></a></li>
-  </ol>
-  <i class="repere" id="repere" aria-hidden="true"></i>
-</nav>
+<div id="hello" aria-hidden="true">👋</div>
 
-<script src="js/son.js"></script>
-<script src="js/sable.js"></script>
-<script src="js/page.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+
+/* ---------- Langue : le français est dans le HTML, l'anglais ici ---------- */
+const en = {
+  'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.path': 'Journey', 'nav.sound': 'Music',
+  'lead': 'Minimalist developer and designer. I like making tools that are useful, good-looking and intuitive, like REKA, a mixing console for Windows. My name is also a loop: play it, then change the keys.',
+  'play': 'Listen', 'stop': 'Stop', 'clear': 'Clear', 'reset': 'Bring my name back',
+  'reka.what': 'The all-in-one mixing console for Windows, which I’m building with ',
+  'reka.how': 'Voicemeeter for the audio, VST plugins for the effects, and a single window to run it all: faders, VU meters, one-click routing, per-app volume and a mic synced with Discord.',
+  'reka.facts': 'Written in Python. Works with Voicemeeter Potato and Banana, VST2, VST3 and CLAP. 12 themes, automatic updates.',
+  'reka.get': 'Download REKA.exe', 'get': 'Download', 'code': 'See the code', 'visit': 'Visit the site',
+  'bar.what': 'A taskbar for Windows 10 and 11 connected to REKA: mini console, mic, headphones, music, weather.',
+  'help.what': 'The showcase site and help centre, bilingual, with an interactive mini console.',
+  'alt.console': 'The REKA console: six strips with effects, routing and faders, and the Master on the right', 'alt.bar': 'REKA Taskbar: music playing, audio channels, headphones and system',
+  'projects.title': 'My other projects', 'p1': 'Python, automation', 'p2.name': 'Discord Protect Bot', 'p3.name': 'Linux extension', 'p3': '2023 to 2024',
+  'skills.title': 'What I can do', 's1': 'I know well', 's2': 'I partly know', 's3': 'I also work with', 's4': 'AI tools I use',
+  'path.title': 'My journey', 'x1': 'Apprentice developer', 'x1.when': '2020 to 2022', 'x2': 'Versatile developer', 'x2.when': 'Since 2022',
+  'x3': 'My goal. I’m still in high school, and I’d like to go there next.',
+  'sound.title': 'In my free time, I make music',
+  'sound.text': 'And when I’m on neither a loop nor code: graphic design, sport and new technology.',
+  'listen': 'Listen to Liberty', 'pause': 'Pause', 'sc': 'Liberty, on SoundCloud', 'player': 'SoundCloud player: Liberty',
+  'title': 'Rnr.t — Developer and designer', 'theme': 'Switch theme', 'pads': '16-step drum machine spelling the name Rnr.t', 'row': 'Row', 'step': 'step'
+};
+const fr = { 'stop': 'Arrêter', 'pause': 'Pause', 'player': 'Lecteur SoundCloud : Liberty', 'title': document.title, 'row': 'Ligne', 'step': 'pas' };
+const texts = document.querySelectorAll('[data-t]'), labels = document.querySelectorAll('[data-label]');
+texts.forEach(e => fr[e.dataset.t] = e.textContent);
+const attr = e => e.tagName === 'IMG' ? 'alt' : 'aria-label';
+labels.forEach(e => fr[e.dataset.label] = e.getAttribute(attr(e)));
+let lang = store.get('lang') === 'en' ? 'en' : 'fr';
+const t = k => (lang === 'en' ? en : fr)[k];
+
+/* ---------- Boîte à rythmes ---------- */
+const NAME = [
+  '##............#.',
+  '#.#...........#.',
+  '#.#.##..##...###',
+  '##..#.#.#.....#.',
+  '#.#.#.#.#.....#.',
+  '#.#.#.#.#.....#.',
+  '#.#.#.#.#..#..##'
+];
+const COLORS = ['var(--red)', 'var(--orange)', 'var(--yellow)', 'var(--white)'];
+const ROWS = 7, STEPS = 16;
+let grid, step = 0, timer = null, nextTime = 0, ctx, master, noise;
+const loadName = () => grid = NAME.map(r => [...r].map(c => c === '#'));
+loadName();
+
+const pads = [];
+for (let r = 0; r < ROWS; r++) for (let s = 0; s < STEPS; s++) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.tabIndex = r || s ? -1 : 0;
+  b.style.setProperty('--c', COLORS[s >> 2]);
+  b.dataset.r = r; b.dataset.s = s;
+  pads.push(b);
+}
+$('pads').append(...pads);
+const pad = (r, s) => pads[r * STEPS + s];
+
+// Onde du morceau « Liberty » en 64 tranches (données SoundCloud, relief accentué).
+const PEAKS = [12, 16, 17, 21, 28, 66, 75, 81, 42, 70, 76, 81, 91, 76, 80, 79, 64, 80, 92, 92, 94, 96, 88, 95, 94, 78, 94, 93, 85, 87, 88, 87, 79, 97, 98, 79, 45, 34, 38, 67, 39, 61, 70, 81, 66, 75, 52, 83, 93, 96, 97, 97, 95, 97, 92, 96, 100, 99, 54, 46, 49, 54, 52, 22];
+const wave = Array.from({ length: 64 }, (_, i) => {
+  const e = document.createElement('i');
+  e.style.setProperty('--c', COLORS[i >> 4]);
+  e.style.setProperty('--h', PEAKS[i] / 100);
+  return e;
+});
+$('wave').append(...wave);
+const isName = () => grid.every((row, r) => row.every((v, s) => v === (NAME[r][s] === '#')));
+function paint() {
+  pads.forEach(b => b.setAttribute('aria-pressed', grid[b.dataset.r][b.dataset.s]));
+  $('reset').hidden = isName();
+  $('clear').hidden = !grid.some(r => r.some(Boolean));
+}
+function setPad(b, v) { grid[b.dataset.r][b.dataset.s] = v; paint(); }
+
+let drawing = null, byMouse = false;
+$('pads').addEventListener('pointerdown', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  byMouse = e.pointerType === 'mouse';
+  if (byMouse) { drawing = !grid[b.dataset.r][b.dataset.s]; setPad(b, drawing); }
+});
+$('pads').addEventListener('pointerover', e => {
+  const b = e.target.closest('button');
+  if (b && drawing !== null) setPad(b, drawing);
+});
+addEventListener('pointerup', () => drawing = null);
+$('pads').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  // La souris est déjà traitée au pointerdown ; ici, le tactile et le clavier.
+  if (!byMouse || e.detail === 0) setPad(b, !grid[b.dataset.r][b.dataset.s]);
+});
+$('pads').addEventListener('keydown', e => {
+  const move = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+  const b = e.target.closest('button'); if (!move || !b) return;
+  e.preventDefault();
+  const n = pad((+b.dataset.r + move[0] + ROWS) % ROWS, (+b.dataset.s + move[1] + STEPS) % STEPS);
+  b.tabIndex = -1; n.tabIndex = 0; n.focus();
+});
+
+/* ---------- Son ---------- */
+function wire(c) {
+  const comp = c.createDynamicsCompressor(), out = c.createGain();
+  out.gain.value = .5; out.connect(comp);
+  const len = c.sampleRate * .2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  return { out, comp, noise: buf };
+}
+function env(c, out, at, peak, len) {
+  const g = c.createGain();
+  g.gain.setValueAtTime(.0001, at);
+  g.gain.exponentialRampToValueAtTime(peak, at + .004);
+  g.gain.exponentialRampToValueAtTime(.0001, at + len);
+  g.connect(out);
+  return g;
+}
+function hit(c, out, noise, row, at) {
+  if (row === 0) {                                   // charleston
+    const n = c.createBufferSource(), f = c.createBiquadFilter();
+    n.buffer = noise; f.type = 'highpass'; f.frequency.value = 7500;
+    n.connect(f).connect(env(c, out, at, .5, .07)); n.start(at); n.stop(at + .1);
+  } else if (row === ROWS - 1) {                     // grosse caisse
+    const o = c.createOscillator();
+    o.frequency.setValueAtTime(150, at); o.frequency.exponentialRampToValueAtTime(46, at + .11);
+    o.connect(env(c, out, at, .95, .34)); o.start(at); o.stop(at + .36);
+  } else {                                           // notes, gamme pentatonique de la mineur
+    const o = c.createOscillator(), f = c.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.value = [0, 659.26, 523.25, 440, 329.63, 220][row];
+    f.type = 'lowpass'; f.frequency.value = 2400;
+    o.connect(f).connect(env(c, out, at, .2, .3)); o.start(at); o.stop(at + .32);
+  }
+}
+const stepLen = () => 60 / $('bpm').value / 4;
+function mark(s) {
+  pads.forEach(b => b.classList.toggle('now', +b.dataset.s === s));
+}
+function tick() {
+  while (nextTime < ctx.currentTime + .12) {
+    const s = step, at = nextTime;
+    grid.forEach((row, r) => { if (row[s]) hit(ctx, master, noise, r, at); });
+    setTimeout(() => { if (timer) mark(s); }, Math.max(0, (at - ctx.currentTime) * 1000));
+    nextTime += stepLen(); step = (step + 1) % STEPS;
+  }
+}
+const playLabel = () => $('play').textContent = t(timer ? 'stop' : 'play');
+async function toggle() {
+  if (timer) { clearInterval(timer); timer = null; mark(-1); playLabel(); return; }
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const w = wire(ctx); master = w.out; noise = w.noise;
+    w.comp.connect(ctx.destination);
+  }
+  step = 0; nextTime = ctx.currentTime + .06;
+  timer = setInterval(tick, 25);
+  ctx.resume(); playLabel();
+  if (playing) widget.pause();
+}
+$('play').onclick = toggle;
+$('bpm').oninput = () => $('bpmOut').textContent = $('bpm').value + ' bpm';
+$('clear').onclick = () => { grid.forEach(r => r.fill(false)); paint(); };
+$('reset').onclick = () => { loadName(); paint(); $('play').focus(); };
+
+/* ---------- Mon morceau, lu par le lecteur SoundCloud ---------- */
+const TRACK = 'https://soundcloud.com/zerka-256240219/zerka-liberty';
+let widget = null, ready = false, playing = false;
+const trackLabel = () => $('play2').textContent = t(playing ? 'pause' : 'listen');
+const progress = p => wave.forEach((e, i) => e.classList.toggle('off', p > 0 && i / wave.length > p));
+function loadPlayer() {
+  const api = document.createElement('script');
+  api.src = 'https://w.soundcloud.com/player/api.js';
+  api.onload = () => {
+    const f = document.createElement('iframe');
+    f.allow = 'autoplay'; f.title = t('player');
+    f.src = 'https://w.soundcloud.com/player/?' + new URLSearchParams({
+      url: 'https://api.soundcloud.com/tracks/2368987010', color: '#d93c26', auto_play: false, hide_related: true, show_comments: false, show_reposts: false, show_teaser: false
+    });
+    $('player').replaceChildren(f);
+    widget = SC.Widget(f);
+    const E = SC.Widget.Events;
+    widget.bind(E.READY, () => ready = true);
+    widget.bind(E.PLAY, () => { playing = true; if (timer) toggle(); trackLabel(); });
+    widget.bind(E.PAUSE, () => { playing = false; trackLabel(); });
+    widget.bind(E.FINISH, () => { playing = false; progress(0); trackLabel(); });
+    widget.bind(E.PLAY_PROGRESS, e => progress(e.relativePosition));
+  };
+  document.head.append(api);
+}
+// SoundCloud n'est contacté que lorsque la section approche de l'écran.
+const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); loadPlayer(); } }, { rootMargin: '500px' });
+near.observe($('son'));
+$('play2').onclick = () => ready ? widget.toggle() : open(TRACK, '_blank', 'noopener');
+$('wave').onclick = e => {
+  if (!ready) return;
+  const b = $('wave').getBoundingClientRect(), at = (e.clientX - b.left) / b.width;
+  widget.getDuration(d => { widget.play(); widget.seekTo(d * at); });
+};
+
+/* ---------- Icônes en touches ---------- */
+const ICONS = {
+  search: ['..###....', '.#...#...', '#.....#..', '#.....#..', '#.....#..', '.#...#...', '..###.#..', '.......#.', '........#'],
+  shield: ['#########', '#####...#', '#####...#', '#####...#', '#####...#', '.####..#.', '.####..#.', '..###.#..', '...###...'],
+  shell: ['.........', '##.......', '.##......', '..##.....', '...##....', '..##.....', '.##......', '##..#####', '.........']
+};
+document.querySelectorAll('[data-icon]').forEach(svg => svg.innerHTML = ICONS[svg.dataset.icon].flatMap((row, y) =>
+  [...row].map((c, x) => c === '#' ? `<rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" rx=".12"/>` : '')).join(''));
+
+/* ---------- Langue, thème, clin d'œil ---------- */
+function applyLang() {
+  root.lang = lang; document.title = t('title');
+  texts.forEach(e => e.textContent = t(e.dataset.t));
+  labels.forEach(e => e.setAttribute(attr(e), t(e.dataset.label)));
+  pads.forEach(b => b.setAttribute('aria-label', `${t('row')} ${+b.dataset.r + 1}, ${t('step')} ${+b.dataset.s + 1}`));
+  $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+  $('lang').setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
+  playLabel(); trackLabel();
+}
+$('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang); applyLang(); };
+$('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
+};
+let bye;
+$('copy').onclick = () => { $('hello').classList.add('show'); clearTimeout(bye); bye = setTimeout(() => $('hello').classList.remove('show'), 3000); };
+$('copy').ondblclick = () => root.classList.toggle('matrix');
+
+applyLang(); paint();
+
+// Un seul passage silencieux au chargement, pour montrer que le nom se joue.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let s = 0;
+  const sweep = setInterval(() => { if (timer || s > STEPS) { clearInterval(sweep); if (!timer) mark(-1); return; } mark(s++); }, 90);
+}
+}
+</script>
 </body>
 </html>
